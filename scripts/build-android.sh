@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 # Build satu APK dex universal DzaWrt.
-# Perbaikan run 1: setup-android gagal di runner; SDK bawaan runner dipakai.
-# Perbaikan run 2: sdkmanager tidak boleh menggagalkan build. Komponen yang
-# sudah ada dilewati, kegagalan sdkmanager hanya peringatan, compileSdk
-# disesuaikan dengan platform yang benar-benar terpasang.
+# Run 1-3 gagal di jalur setup-android/sdkmanager/Gradle (unduhan plugin &
+# komponen SDK di runner). Build manual ini hanya memakai JDK + SDK yang
+# sudah terpasang di runner: aapt2 + javac + d8 + zipalign + apksigner.
+# Tanpa sdkmanager, tanpa Gradle, tanpa unduhan apa pun.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-echo "== DzaWrt Android Universal =="
-java -version 2>&1 | head -1 || true
-gradle --version 2>/dev/null | grep -E '^Gradle' || true
+echo "== DzaWrt Android Universal (build manual) =="
+java -version 2>&1 | head -1
 
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
 if [ ! -d "$SDK" ]; then
@@ -18,50 +17,92 @@ if [ ! -d "$SDK" ]; then
   done
 fi
 test -d "$SDK" || { echo "Android SDK tidak ditemukan"; exit 1; }
-export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
 echo "Android SDK: $SDK"
 echo "Platform terpasang: $(ls "$SDK/platforms" 2>/dev/null | tr '\n' ' ')"
 echo "Build-tools terpasang: $(ls "$SDK/build-tools" 2>/dev/null | tr '\n' ' ')"
 
-need=""
-[ -d "$SDK/platform-tools" ] || need="$need platform-tools"
-[ -d "$SDK/platforms/android-35" ] || need="$need platforms;android-35"
-[ -d "$SDK/build-tools/35.0.0" ] || need="$need build-tools;35.0.0"
-if [ -n "$need" ]; then
-  SDKMANAGER="$(find "$SDK/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort | tail -1)"
-  if [ -n "$SDKMANAGER" ]; then
-    echo "sdkmanager memasang:$need"
-    yes 2>/dev/null | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-    # shellcheck disable=SC2086
-    "$SDKMANAGER" $need || echo "PERINGATAN: sdkmanager gagal, lanjut komponen terpasang"
-  else
-    echo "PERINGATAN: sdkmanager tidak ada, lanjut komponen terpasang"
+BT=""
+for d in $(ls -d "$SDK"/build-tools/*/ 2>/dev/null | sort -V -r); do
+  if [ -x "${d}aapt2" ] && [ -x "${d}d8" ] && [ -x "${d}zipalign" ] && [ -x "${d}apksigner" ]; then
+    BT="${d%/}"; break
   fi
-fi
+done
+test -n "$BT" || { echo "build-tools lengkap tidak ditemukan"; exit 1; }
 
-if [ ! -d "$SDK/platforms/android-35" ]; then
-  for v in 34 33 32 31; do
-    if [ -d "$SDK/platforms/android-$v" ]; then
-      echo "Platform android-35 tidak ada; compileSdk/targetSdk -> $v"
-      sed -i "s/compileSdk 35/compileSdk $v/; s/targetSdk 35/targetSdk $v/" android/app/build.gradle
-      break
-    fi
-  done
-fi
-echo "sdk.dir=$SDK" > android/local.properties
+PLATFORM_DIR=""
+for d in $(ls -d "$SDK"/platforms/android-*/ 2>/dev/null | sort -V -r); do
+  [ -f "${d}android.jar" ] && PLATFORM_DIR="${d%/}" && break
+done
+test -n "$PLATFORM_DIR" || { echo "platform android.jar tidak ditemukan"; exit 1; }
+TARGET_SDK="$(basename "$PLATFORM_DIR" | sed 's/android-//')"
+ANDROID_JAR="$PLATFORM_DIR/android.jar"
+echo "Build-tools: $BT"
+echo "Platform: $PLATFORM_DIR (targetSdk $TARGET_SDK)"
 
-echo "== Gradle assembleDebug =="
-cd android
-gradle --no-daemon assembleDebug
-cd "$ROOT"
+OUT="$ROOT/build-manual"
+rm -rf "$OUT"
+mkdir -p "$OUT/classes" "$OUT/dex" dist
 
-mkdir -p dist
-cp android/app/build/outputs/apk/debug/app-debug.apk dist/DzaWrt-Universal.apk
-unzip -l dist/DzaWrt-Universal.apk | tee dist/isi-apk.txt
-grep -q 'classes.*\.dex' dist/isi-apk.txt
-if unzip -l dist/DzaWrt-Universal.apk | grep -q 'lib/.*/.*\.so'; then
+echo "== aapt2 link =="
+# aapt2 manual butuh atribut package (di Gradle diisi dari namespace).
+sed 's/<manifest /<manifest package="id.dzawrt.universal" /' \
+  android/app/src/main/AndroidManifest.xml > "$OUT/AndroidManifest.xml"
+"$BT/aapt2" link \
+  -o "$OUT/unsigned.apk" \
+  -I "$ANDROID_JAR" \
+  --manifest "$OUT/AndroidManifest.xml" \
+  --version-code 1 --version-name 1.0 \
+  --min-sdk-version 24 --target-sdk-version "$TARGET_SDK"
+
+echo "== javac =="
+find android/app/src/main/java -name '*.java' > "$OUT/sources.txt"
+test -s "$OUT/sources.txt"
+javac -source 11 -target 11 -encoding UTF-8 \
+  -classpath "$ANDROID_JAR" \
+  -d "$OUT/classes" @"$OUT/sources.txt"
+
+echo "== d8 =="
+# shellcheck disable=SC2046
+"$BT/d8" --min-api 24 --lib "$ANDROID_JAR" \
+  --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
+test -f "$OUT/dex/classes.dex"
+
+echo "== masukkan classes.dex =="
+cp "$OUT/unsigned.apk" "$OUT/with-dex.apk"
+python3 - "$OUT/with-dex.apk" "$OUT/dex/classes.dex" <<'PY'
+import sys, zipfile
+apk, dex = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(apk, "a", zipfile.ZIP_DEFLATED) as z:
+    z.write(dex, "classes.dex")
+PY
+
+echo "== zipalign =="
+"$BT/zipalign" -f -p 4 "$OUT/with-dex.apk" "$OUT/aligned.apk"
+
+echo "== sign (debug key) =="
+KEYSTORE="$OUT/debug.keystore"
+keytool -genkeypair -v \
+  -keystore "$KEYSTORE" -storepass android -keypass android \
+  -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+  -dname "CN=Android Debug,O=DzaWrt,C=ID" >/dev/null 2>&1
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android \
+  --key-pass pass:android --out dist/DzaWrt-Universal.apk "$OUT/aligned.apk"
+
+echo "== verifikasi =="
+"$BT/apksigner" verify --verbose dist/DzaWrt-Universal.apk
+"$BT/aapt2" dump badging dist/DzaWrt-Universal.apk | head -5
+python3 - <<'PY' | tee dist/isi-apk.txt
+import zipfile
+with zipfile.ZipFile("dist/DzaWrt-Universal.apk") as z:
+    for n in z.namelist():
+        print(n)
+PY
+grep -q '^classes.*\.dex$' dist/isi-apk.txt
+if grep -q '^lib/.*/.*\.so$' dist/isi-apk.txt; then
   echo 'Ada library native khusus; APK tidak diklaim universal penuh.'; exit 1
 fi
+rm -f dist/*.idsig
 cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
-printf 'APK dex universal DzaWrt. Tanpa split ABI.\n' > notes.md
+printf 'APK dex universal DzaWrt. Tanpa split ABI, tanpa library native khusus.\n' > notes.md
+ls -lh DzaWrt-Universal.apk
 echo "Selesai: dist/DzaWrt-Universal.apk"
