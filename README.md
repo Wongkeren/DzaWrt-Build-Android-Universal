@@ -1,6 +1,6 @@
 # DzaWrt Build Android Universal
 
-Repo khusus **Muse × Farid** untuk membangun aplikasi Android langsung di GitHub Actions milik Farid (Wongkeren).
+Repo **DzaWrt** untuk membangun aplikasi Android langsung di GitHub Actions milik Farid (Wongkeren).
 
 ## Tujuan
 Satu APK untuk semua HP: dex universal, **tanpa split ABI**, tanpa library native khusus arsitektur, jadi tidak ada APK arm64/arm32/x86 terpisah yang membingungkan.

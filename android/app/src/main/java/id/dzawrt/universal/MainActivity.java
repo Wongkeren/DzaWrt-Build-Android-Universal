@@ -7,7 +7,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle s) {
         super.onCreate(s);
         TextView t = new TextView(this);
-        t.setText("DzaWrt Universal\nAPK dex universal Muse × Farid");
+        t.setText("DzaWrt Universal\nAPK dex universal DzaWrt");
         t.setTextSize(22); t.setGravity(Gravity.CENTER); t.setPadding(48,48,48,48);
         setContentView(t);
     }

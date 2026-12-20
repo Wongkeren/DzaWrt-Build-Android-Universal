@@ -28,7 +28,7 @@ jobs:
             echo 'Ada library native khusus; APK tidak diklaim universal penuh.'; exit 1
           fi
           cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
-          printf 'APK dex universal Muse x Farid. Tanpa split ABI.\n' > notes.md
+          printf 'APK dex universal DzaWrt. Tanpa split ABI.\n' > notes.md
       - uses: actions/upload-artifact@v4
         with: {name: android-universal-latest, path: dist/*, retention-days: 7}
       - name: Release terbaru saja
