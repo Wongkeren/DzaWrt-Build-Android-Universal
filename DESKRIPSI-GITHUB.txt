@@ -1,1 +1,1 @@
-Build Android universal milik Farid & Muse: satu APK dex universal untuk semua arsitektur HP, tanpa split ABI dan tanpa library native khusus, dibangun dan diverifikasi di GitHub Actions.
+Build Android universal DzaWrt: satu APK dex universal untuk semua arsitektur HP, tanpa split ABI dan tanpa library native khusus, dibangun dan diverifikasi di GitHub Actions.
