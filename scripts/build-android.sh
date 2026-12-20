@@ -103,6 +103,33 @@ if grep -q '^lib/.*/.*\.so$' dist/isi-apk.txt; then
 fi
 rm -f dist/*.idsig
 cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
-printf 'APK dex universal DzaWrt. Tanpa split ABI, tanpa library native khusus.\n' > notes.md
+{
+  echo "## Hasil build"
+  echo
+  echo "- Satu APK dex universal DzaWrt 1.0 (versionCode 1), minSdk 24, targetSdk $TARGET_SDK."
+  echo "- File: \`DzaWrt-Universal.apk\` ($(du -h DzaWrt-Universal.apk | cut -f1)), tanpa split ABI dan tanpa library native khusus (.so), terverifikasi dari isi APK."
+  echo "- Tanggal build (UTC): $(date -u '+%Y-%m-%d %H:%M')"
+  echo
+  echo "## Update / isi"
+  echo
+  echo "- Aplikasi contoh/template pembuktian jalur build Android universal DzaWrt, bukan aplikasi final."
+  echo "- Release ini menggantikan APK sebelumnya pada tag yang sama."
+  echo
+  echo "## Cara pakai"
+  echo
+  echo "Unduh DzaWrt-Universal.apk lalu pasang di HP Android 7.0 ke atas; izinkan pasang dari sumber ini bila diminta."
+  echo
+  echo "## Kelemahan / belum teruji"
+  echo
+  echo "- Ditandatangani debug key yang dibuat baru tiap build, jadi memasang build berikutnya di atas build lama bisa ditolak Android; hapus aplikasi lama dulu bila begitu."
+  echo "- Belum diuji di semua merek/model HP; klaim universal hanya soal arsitektur, bukan jaminan semua perangkat."
+  echo "- Isi aplikasi masih contoh sederhana."
+  echo
+  echo "## SHA256"
+  echo
+  echo '```'
+  cat SHA256SUMS.txt
+  echo '```'
+} > notes.md
 ls -lh DzaWrt-Universal.apk
 echo "Selesai: dist/DzaWrt-Universal.apk"
