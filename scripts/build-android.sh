@@ -115,9 +115,14 @@ cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
   echo "- Aplikasi contoh/template pembuktian jalur build Android universal DzaWrt, bukan aplikasi final."
   echo "- Release ini menggantikan APK sebelumnya pada tag yang sama."
   echo
-  echo "## Cara pakai"
+  echo "## Syarat dan langkah pasang"
   echo
-  echo "Unduh DzaWrt-Universal.apk lalu pasang di HP Android 7.0 ke atas; izinkan pasang dari sumber ini bila diminta."
+  echo "Syarat: HP Android 7.0 ke atas. APK ini aplikasi contoh/template, bukan aplikasi final."
+  echo
+  echo "1. Unduh DzaWrt-Universal.apk, cocokkan SHA256."
+  echo "2. Buka file APK, izinkan pasang dari sumber ini bila diminta."
+  echo "3. Tekan Pasang, lalu Buka."
+  echo "4. Build baru ditolak karena tanda tangan beda: hapus aplikasi lama dulu, baru pasang."
   echo
   echo "## Kelemahan / belum teruji"
   echo

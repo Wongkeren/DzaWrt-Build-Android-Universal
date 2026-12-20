@@ -18,14 +18,25 @@ Build aplikasi Android profesional oleh **DzaWrt** — developer mandiri OpenWrt
 
 ## Cara kerja
 
-1. JDK 17, Android SDK, dan Gradle 8.9 disiapkan di runner GitHub.
-2. `gradle assembleDebug` dijalankan dari source di folder `android/`.
+1. JDK 17 dan Android SDK bawaan runner GitHub dipakai apa adanya, tanpa unduhan tambahan.
+2. APK dibangun manual dengan aapt2 + javac + d8 + zipalign + apksigner dari source di folder `android/`.
 3. Isi APK diverifikasi sesuai aturan universal di atas.
 4. APK dan checksum diterbitkan ke Release.
 
 ## Cara pakai
 
 Buka tab **Actions** → **Build Android Universal** → **Run workflow** → unduh APK dari **Releases**, verifikasi SHA256, lalu pasang di HP Anda.
+
+## Syarat dan langkah pasang (pemula)
+
+Syarat: HP Android 7.0 ke atas (minSdk 24), ruang kosong secukupnya. APK ini aplikasi contoh/template, bukan aplikasi final.
+
+Langkah berurutan:
+
+1. Unduh `DzaWrt-Universal.apk` dan `SHA256SUMS.txt` dari Release, cocokkan SHA256-nya.
+2. Buka file APK di HP. Bila diminta, izinkan pasang aplikasi dari sumber ini (browser/file manager Anda).
+3. Tekan Pasang, lalu Buka.
+4. Bila memasang build baru ditolak karena tanda tangan berbeda, hapus aplikasi lama dulu, baru pasang yang baru. Ini karena APK contoh ditandatangani debug key yang dibuat baru tiap build.
 
 ## Mengganti aplikasi
 
