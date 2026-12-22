@@ -117,7 +117,7 @@ cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
   echo "## Update / isi"
   echo
   echo "- Aplikasi contoh/template pembuktian jalur build Android universal DzaWrt, bukan aplikasi final."
-  echo "- Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan di GitHub dan tidak dihapus."
+  echo "- Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan di GitHub; builder tidak pernah menghapus atau menimpa hasil apa pun, penghapusan hanya manual oleh pemilik repo."
   echo
   echo "## Syarat dan langkah pasang"
   echo
