@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JarvisWrt PC v4.0 - Remot STB OpenWrt</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{
+ --bg:#070d1a;--bg2:#0b1426;--panel:#101c33;--panel2:#0d1729;--line:#22345c;--line2:#2c4472;
+ --text:#eef3ff;--muted:#9db1d6;--dim:#6f84ad;--blue:#2f7bff;--cyan:#22d3ee;--violet:#8b5cf6;
+ --green:#10b981;--green2:#34d399;--amber:#f59e0b;--red:#ef4444;--radius:18px;
+ --shadow:0 14px 38px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:
+ radial-gradient(1100px 600px at 85% -10%,rgba(139,92,246,.22),transparent 60%),
+ radial-gradient(900px 550px at -10% 110%,rgba(34,211,238,.14),transparent 60%),
+ linear-gradient(160deg,var(--bg2),var(--bg));color:var(--text);overflow:hidden}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2a3f6d;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#3a5590}
+.app{display:grid;grid-template-columns:292px 1fr;height:100vh}
+/* ---------- Sidebar ---------- */
+.sidebar{display:flex;flex-direction:column;gap:16px;padding:22px 18px;background:linear-gradient(180deg,rgba(16,28,51,.92),rgba(9,16,31,.96));border-right:1px solid var(--line);overflow-y:auto}
+.brand{display:flex;align-items:center;gap:13px;padding:4px 4px 2px}
+.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 8px 22px rgba(47,123,255,.45)}
+.brand h1{font-size:21px;margin:0;letter-spacing:.2px;line-height:1.1}
+.brand .ver{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:#0b1426;background:linear-gradient(90deg,var(--cyan),var(--green2));padding:2px 9px;border-radius:99px}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.nav{display:grid;gap:6px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--muted);font-size:15px;font-weight:600;cursor:pointer;position:relative;overflow:hidden;transition:all .22s cubic-bezier(.4,0,.2,1)}
+.nav button svg{width:20px;height:20px;flex:none}
+.nav button:hover{background:rgba(47,123,255,.12);color:var(--text);transform:translateX(3px)}
+.nav button:active{transform:translateX(3px) scale(.98)}
+.nav button.active{background:linear-gradient(90deg,rgba(47,123,255,.28),rgba(139,92,246,.22));border-color:var(--line2);color:#fff;box-shadow:inset 3px 0 0 var(--cyan)}
+.sidecard{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.sidecard h4{margin:0 0 11px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#081020;border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px}
+.seg button{padding:10px 6px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:13.6px;cursor:pointer;position:relative;overflow:hidden;transition:all .25s cubic-bezier(.4,0,.2,1)}
+.seg button:hover{color:#fff}
+.seg button:active{transform:scale(.96)}
+.seg button.active{background:linear-gradient(135deg,var(--green),#059669);color:#fff;box-shadow:0 6px 16px rgba(16,185,129,.4)}
+.connline{margin-top:11px;font-size:13px;color:var(--muted);line-height:1.55}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#64748b;margin-right:7px;vertical-align:1px;transition:all .3s}
+.dot.on{background:var(--green2);box-shadow:0 0 0 4px rgba(52,211,153,.18),0 0 12px var(--green2)}
+.dot.off{background:var(--red);box-shadow:0 0 0 4px rgba(239,68,68,.15)}
+.sidefoot{margin-top:auto;display:grid;gap:10px}
+.winhint{font-size:12px;color:var(--dim);line-height:1.6;text-align:center}
+/* ---------- Buttons (semua beranimasi) ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ padding:11px 18px;border:1px solid transparent;border-radius:12px;background:linear-gradient(135deg,#2f7bff,#2563eb);
+ color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;user-select:none;
+ transition:transform .13s cubic-bezier(.34,1.56,.64,1),filter .18s,box-shadow .18s,background .25s;
+ box-shadow:0 6px 18px rgba(37,99,235,.32)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{filter:brightness(1.14);transform:translateY(-1px);box-shadow:0 10px 24px rgba(37,99,235,.42)}
+.btn:active{transform:translateY(1px) scale(.955);box-shadow:0 3px 10px rgba(37,99,235,.3)}
+.btn:disabled{cursor:wait}
+.btn.ok{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 18px rgba(16,185,129,.32)}
+.btn.warn{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 18px rgba(245,158,11,.3)}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 18px rgba(239,68,68,.32)}
+.btn.ghost{background:rgba(51,65,85,.55);border-color:var(--line2);color:var(--text);box-shadow:none}
+.btn.ghost:hover{background:rgba(71,85,105,.7)}
+.btn.violet{background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 6px 18px rgba(139,92,246,.35)}
+.btn.big{padding:15px 26px;font-size:16px;border-radius:15px}
+.btn.block{width:100%}
+.btn.loading{filter:saturate(.75) brightness(1.05)}
+.btn.success{background:linear-gradient(135deg,#22c55e,#16a34a)!important;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+.btn.fail{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;animation:shake .45s}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.spinner{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+/* ---------- Main ---------- */
+main{overflow-y:auto;padding:26px 30px 34px;scroll-behavior:smooth}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h2{margin:0;font-size:27px;letter-spacing:.2px}
+.topbar .sub{color:var(--muted);font-size:14px;margin-top:3px}
+.topbar .spacer{flex:1}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;font-weight:700;font-size:12.5px;border:1px solid var(--line2);background:rgba(30,41,59,.7);color:var(--muted);transition:all .3s}
+.badge.on{background:rgba(6,78,59,.75);color:#6ee7b7;border-color:#065f46}
+.badge.off{background:rgba(69,10,10,.75);color:#fca5a5;border-color:#7f1d1d}
+.page{display:none}
+.page.show{display:block;animation:pagein .38s cubic-bezier(.22,1,.36,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.cols2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2)}
+.card h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
+.card h3 svg{width:20px;height:20px;color:var(--cyan)}
+.card .desc{color:var(--muted);font-size:13.6px;line-height:1.6;margin:0 0 14px}
+.stat .k{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.stat .v{font-size:23px;font-weight:800;margin-top:7px;line-height:1.2;word-break:break-word}
+.stat .s{color:var(--muted);font-size:13px;margin-top:4px}
+.bar{height:9px;border-radius:99px;background:#0a1526;border:1px solid var(--line);overflow:hidden;margin-top:11px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));transition:width 1s cubic-bezier(.22,1,.36,1)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}
+@media(max-width:1050px){.hero{grid-template-columns:1fr}.app{grid-template-columns:248px 1fr}}
+.switchrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bigswitch{position:relative;width:104px;height:54px;flex:none;border-radius:99px;border:2px solid var(--line2);background:#0a1526;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.bigswitch i{position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#94a3b8,#64748b);transition:all .38s cubic-bezier(.34,1.4,.64,1);box-shadow:0 5px 14px rgba(0,0,0,.45)}
+.bigswitch:active i{width:48px}
+.bigswitch.on{background:linear-gradient(90deg,#065f46,#059669);border-color:#10b981;box-shadow:0 0 26px rgba(16,185,129,.45)}
+.bigswitch.on i{left:55px;background:linear-gradient(145deg,#ecfdf5,#a7f3d0)}
+.bigswitch.loading i{animation:switchpulse .7s ease-in-out infinite alternate}
+@keyframes switchpulse{from{filter:brightness(.85)}to{filter:brightness(1.35)}}
+.switchlabel{font-size:19px;font-weight:800}
+.switchsub{color:var(--muted);font-size:13.6px;margin-top:3px;max-width:460px;line-height:1.55}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+label{font-size:13px;color:var(--muted);display:block;margin:0 0 6px;font-weight:600}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#081020;color:#fff;font-size:14.5px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.22)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.svcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.svc .head{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.svc .ico{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff}
+.svc .name{font-size:16.5px;font-weight:800}
+.svc .state{font-size:12.5px;color:var(--muted);margin-top:2px}
+.svc .btnrow{margin-top:0}
+.svc .btn{flex:1;padding:9px 8px;font-size:13px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}
+tr{transition:background .18s}tbody tr:hover{background:rgba(47,123,255,.07)}
+td .btn{padding:7px 13px;font-size:13px;margin-right:6px}
+.pathbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pathbar input{flex:1;min-width:240px}
+#activity{background:#060c18;border:1px solid var(--line);border-radius:14px;padding:15px 17px;min-height:58px;font-size:14px;line-height:1.65;white-space:pre-wrap;color:#c7d6f5}
+.dangerzone{border-color:#7f1d1d;background:linear-gradient(180deg,rgba(69,10,10,.35),var(--panel2))}
+.dangerzone h3 svg{color:var(--red)}
+.empty{color:var(--muted);text-align:center;padding:34px 10px;font-size:14.5px;line-height:1.7}
+/* Toast + modal */
+#toasts{position:fixed;right:22px;bottom:22px;display:grid;gap:10px;z-index:60}
+.toast{display:flex;gap:11px;align-items:flex-start;max-width:400px;background:linear-gradient(180deg,#16263f,#0e1a30);border:1px solid var(--line2);border-left:5px solid var(--blue);border-radius:15px;padding:14px 16px;box-shadow:var(--shadow);font-size:14px;line-height:1.55;animation:toastin .4s cubic-bezier(.34,1.4,.64,1)}
+.toast.ok{border-left-color:var(--green2)}.toast.err{border-left-color:var(--red)}
+.toast.out{animation:toastout .35s forwards}
+@keyframes toastin{from{opacity:0;transform:translateX(50px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastout{to{opacity:0;transform:translateX(50px) scale(.95)}}
+.overlay{position:fixed;inset:0;background:rgba(3,7,17,.72);backdrop-filter:blur(4px);display:none;place-items:center;z-index:70}
+.overlay.show{display:grid}
+.modal{width:min(460px,92vw);background:linear-gradient(180deg,#16263f,#0d1830);border:1px solid var(--line2);border-radius:20px;padding:26px;box-shadow:var(--shadow);animation:modalin .35s cubic-bezier(.34,1.45,.64,1)}
+@keyframes modalin{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+.modal h3{margin:0 0 10px;font-size:19px}
+.modal p{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0 0 18px;white-space:pre-wrap}
+.modal .btnrow{justify-content:flex-end;margin-top:20px}
+#stopped{position:fixed;inset:0;display:none;place-items:center;background:radial-gradient(800px 500px at 50% 30%,rgba(139,92,246,.25),transparent),var(--bg);z-index:80;text-align:center;padding:24px}
+#stopped.show{display:grid}
+#stopped .box{animation:pagein .5s cubic-bezier(.22,1,.36,1)}
+#stopped img{width:92px;height:92px;border-radius:24px;box-shadow:0 16px 40px rgba(47,123,255,.45)}
+
+/* ---------- File Manager ala TinyFM (khusus PC) ---------- */
+.fm-topbar{gap:8px;margin-bottom:10px}
+.fm-topbar h2{font-size:19px}
+.fm-topbar .sub{font-size:12px;margin-top:1px}
+.fm-topbar .btn{padding:7px 12px;font-size:13px;border-radius:10px}
+#page-file .card{padding:12px}
+.fm-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.fm-crumb{display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:#081020;border:1px solid var(--line2);border-radius:10px;padding:3px 6px;flex:1;min-width:260px}
+.fm-crumb button{border:0;background:transparent;color:var(--cyan);font-weight:700;font-size:13px;padding:3px 6px;border-radius:8px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.fm-crumb button:hover{background:rgba(47,123,255,.18);color:#fff}
+.fm-crumb button:active{transform:scale(.94)}
+.fm-crumb .sep{color:var(--dim);font-size:13px}
+.fm-search{position:relative;flex:none}
+.fm-search input{width:205px;padding:8px 10px 8px 34px;font-size:13px;border-radius:10px}
+#fpath{padding:8px 10px!important;font-size:13px;border-radius:10px}
+.fm-toolbar .btn{padding:7px 12px;font-size:13px;border-radius:10px}
+.fm-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--dim)}
+.fm-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:0 2px 6px}
+.fm-meta b{color:var(--text)}
+.fm-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:calc(100vh - 262px);min-height:390px;background:#0a1526}
+.fm-wrap th{padding:7px 10px}
+.fm-wrap td{padding:7px 10px;font-size:13.6px}
+.fm-wrap table{min-width:860px}
+.fm-wrap thead th{position:sticky;top:0;background:#13203c;z-index:2;cursor:pointer;user-select:none;white-space:nowrap;transition:color .18s,background .18s}
+.fm-wrap thead th:hover{color:#fff;background:#1a2c50}
+.fm-wrap thead th .arrow{color:var(--cyan);font-size:11px;margin-left:5px}
+.fm-wrap td{white-space:nowrap}
+.fm-name{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text);font-size:13.6px;font-weight:600;cursor:pointer;padding:2px 5px;border-radius:8px;position:relative;overflow:hidden;transition:all .18s;text-align:left}
+.fm-name:hover{color:var(--cyan);background:rgba(47,123,255,.12)}
+.fm-name:active{transform:scale(.97)}
+.fm-name svg{width:18px;height:18px;flex:none}
+.fm-name .target{color:var(--dim);font-weight:400;font-size:13px}
+.fm-parent td{background:rgba(139,92,246,.08)}
+.fm-perms{font-family:Consolas,monospace;color:#7dd3fc}
+.fm-owner{color:var(--muted)}
+.fm-actions{display:flex;gap:6px}
+.iconbtn{position:relative;overflow:hidden;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line2);background:rgba(51,65,85,.55);color:var(--text);cursor:pointer;transition:all .16s cubic-bezier(.34,1.56,.64,1)}
+.iconbtn svg{width:17px;height:17px}
+.iconbtn:hover{filter:brightness(1.25);transform:translateY(-1px)}
+.iconbtn:active{transform:scale(.9)}
+.iconbtn.blue{background:linear-gradient(135deg,#2f7bff,#2563eb);border-color:transparent}
+.iconbtn.violet{background:linear-gradient(135deg,#8b5cf6,#7c3aed);border-color:transparent}
+.iconbtn.red{background:linear-gradient(135deg,#ef4444,#dc2626);border-color:transparent}
+.iconbtn.loading{cursor:wait}
+.iconbtn .spinner{width:15px;height:15px}
+.iconbtn.success{background:linear-gradient(135deg,#22c55e,#16a34a)!important;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+.iconbtn.fail{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;animation:shake .45s}
+.fm-drop{border:2px dashed var(--line2);border-radius:12px;padding:9px;text-align:center;color:var(--muted);font-size:12.5px;transition:all .22s;margin-top:8px;cursor:pointer}
+.fm-drop:hover{border-color:var(--cyan);color:var(--text)}
+.fm-drop.over{border-color:var(--green2);background:rgba(16,185,129,.12);color:#fff;transform:scale(1.005)}
+.skel{height:15px;border-radius:6px;background:linear-gradient(90deg,#16263f 25%,#22365c 50%,#16263f 75%);background-size:200% 100%;animation:skel 1.1s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.fm-rowin{animation:rowin .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes rowin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+/* Pilihan aktif terang berwarna, tidak aktif GELAP redup (pengguna) */
+.btn.choice-off{background:linear-gradient(180deg,#1a2740,#121e33)!important;color:#7d90b5!important;border:1px solid var(--line)!important;box-shadow:none!important;filter:saturate(.35) brightness(.82)}
+.btn.choice-off:hover{filter:saturate(.6) brightness(1);color:#c7d6f5!important}
+.btn.choice-on{box-shadow:0 0 0 2px rgba(255,255,255,.35),0 10px 26px rgba(0,0,0,.45)!important}
+</style></head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand">
+   <img src="data:image/png;base64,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" alt="Logo JarvisWrt">
+   <div><h1>JarvisWrt PC</h1><span class="ver">VERSI 4.0</span><small>Remot STB OpenWrt dari PC</small></div>
+  </div>
+  <nav class="nav" id="nav">
+   <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Dashboard</button>
+   <button data-page="layanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Layanan</button>
+   <button data-page="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>File Manager</button>
+   <button data-page="pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Pengaturan</button>
+   <button data-page="daya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg>Daya STB</button>
+  </nav>
+  <div class="sidecard">
+   <h4>Koneksi ke STB</h4>
+   <div class="seg">
+    <button id="btnLocal" onclick="pickMode(this,'local')">Lokal (LAN)</button>
+    <button id="btnRemote" onclick="pickMode(this,'remote')">Jauh (Tailscale)</button>
+   </div>
+   <div class="connline" id="conninfo">Mengecek koneksi...</div>
+   <button class="btn ghost block" style="margin-top:12px" onclick="autoDetect(this,true)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+    Deteksi Otomatis</button>
+  </div>
+  <div class="sidefoot">
+   <button class="btn danger big block" onclick="stopApp(this)">
+    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    Berhenti &amp; Tutup Aplikasi</button>
+   <div class="winhint">Jendela bisa di-minimize, di-maximize,<br>diperbesar-perkecil dari tepinya.<br>Tombol X di pojok menutup semua proses.</div>
+  </div>
+ </aside>
+
+ <main id="main">
+  <!-- DASHBOARD -->
+  <section class="page show" id="page-dashboard">
+   <div class="topbar">
+    <div><h2>Dashboard STB</h2><div class="sub" id="lastcheck">Belum dicek. Isi pengaturan sekali, lalu Cek Status.</div></div>
+    <div class="spacer"></div>
+    <span class="badge" id="connbadge">mengecek koneksi...</span>
+    <button class="btn" onclick="refresh(this)">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+     Cek Status</button>
+   </div>
+   <div class="hero">
+    <div class="card">
+     <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor"/></svg>Saklar Remote</h3>
+     <p class="desc">Saklar manual, bawaan OFF. STB boot bersih dulu, Jarvis hanya aktif bila kamu nyalakan.</p>
+     <div class="switchrow">
+      <button class="bigswitch" id="bigswitch" onclick="toggleRemote(this)" title="Klik untuk nyala/mati"><i></i></button>
+      <div>
+       <div class="switchlabel" id="switchlabel">Belum diketahui</div>
+       <div class="switchsub" id="switchsub">Cek Status dulu untuk melihat keadaan saklar di STB.</div>
+      </div>
+     </div>
+     <div class="btnrow">
+      <button class="btn ok" id="remoteOnBtn" onclick="switchRemote(this,'on')">Nyalakan Remote</button>
+      <button class="btn warn" id="remoteOffBtn" onclick="switchRemote(this,'off')">Matikan Remote</button>
+     </div>
+    </div>
+    <div class="card">
+     <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Mode Akses dari HP/PC</h3>
+     <p class="desc" id="modelabel">Mode saat ini belum diketahui.</p>
+     <div class="btnrow" style="margin-top:0">
+      <button class="btn" id="modeWebuiBtn" onclick="setMode(this,'mode_webui','Web UI LuCI')">Mode Web UI LuCI</button>
+      <button class="btn violet" id="modeTermfileBtn" onclick="setMode(this,'mode_termfile','Hanya Terminal+File')">Mode Terminal+File</button>
+     </div>
+     <p class="desc" id="webuilabel" style="margin-top:14px">Web UI LuCI via Tailscale: belum diketahui.</p>
+     <div class="btnrow" style="margin-top:0">
+      <button class="btn ok" id="webuiOnBtn" onclick="setWebui(this,'webui_on')">Enable Web UI</button>
+      <button class="btn warn" id="webuiOffBtn" onclick="setWebui(this,'webui_off')">Disable Web UI</button>
+     </div>
+     <div class="btnrow">
+      <button class="btn violet choice-off" id="openLuciBtn" onclick="openLuci(this)" title="Terang bila Web UI LuCI aktif untuk jalur ini, gelap bila tidak aktif">Buka Web UI LuCI</button>
+      <button class="btn ok choice-off" id="openTerminalBtn" onclick="openTerminal(this)" title="Terang bila terminal aktif untuk jalur ini (termasuk mode Terminal+File), gelap bila tidak terjangkau">Terminal SSH</button>
+     </div>
+    </div>
+   </div>
+   <div class="grid stats" id="stats">
+    <div class="card stat"><div class="k">Status STB</div><div class="v">Belum dicek</div><div class="s">Klik Cek Status di kanan atas.</div></div>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Aktivitas Terakhir</h3>
+    <div id="activity">Siap. Semua tombol di aplikasi ini beranimasi: ditekan, loading, lalu hasil berhasil/gagal berwarna.</div>
+   </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section class="page" id="page-layanan">
+   <div class="topbar">
+    <div><h2>Layanan STB</h2><div class="sub">Restart, enable, disable. Yang tidak terpasang ditandai jujur.</div></div>
+    <div class="spacer"></div>
+    <button class="btn" onclick="refresh(this)">Muat Ulang Layanan</button>
+   </div>
+   <div class="svcgrid" id="services"><div class="card empty">Cek Status dulu di Dashboard untuk memuat layanan.</div></div>
+   <div class="card" style="margin-top:16px">
+    <h3>Layanan Sistem &amp; WiFi</h3>
+    <p class="desc">Restart layanan inti OpenWrt dan saklar WiFi. Setiap aksi meminta konfirmasi bila berisiko.</p>
+    <div class="btnrow" style="margin-top:0">
+     <button class="btn ghost" onclick="sysCmd(this,'restart_firewall','Restart Firewall')">Restart Firewall</button>
+     <button class="btn ghost" onclick="sysCmd(this,'restart_rpcd','Restart rpcd')">Restart rpcd</button>
+     <button class="btn ghost" onclick="sysCmd(this,'restart_uhttpd','Restart uhttpd (LuCI)')">Restart uhttpd</button>
+     <button class="btn ok choice-off" id="wifiOnBtn" onclick="sysCmd(this,'wifi_on','WiFi ON')" title="Terang bila WiFi STB hidup, gelap bila mati">WiFi ON</button>
+     <button class="btn warn choice-off" id="wifiOffBtn" onclick="sysCmd(this,'wifi_off','WiFi OFF')" title="Terang bila WiFi STB mati, gelap bila hidup">WiFi OFF</button>
+     <span class="sub" id="wifiState">Status WiFi: membaca otomatis dari STB...</span>
+    </div>
+   </div>
+  </section>
+
+  <!-- FILE -->
+  <section class="page" id="page-file">
+   <div class="topbar fm-topbar">
+    <div><h2>File Manager STB</h2><div class="sub">Klik folder untuk masuk, klik nama file untuk download.</div></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" onclick="fileList(this,curPath)">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+     Muat Ulang</button>
+    <button class="btn violet" onclick="fileMkdir(this)">Folder Baru</button>
+    <button class="btn ok" onclick="$('fup').click()">Upload File</button>
+    <button class="btn" id="tinyfmBtn" onclick="openTinyFm(this)" title="Cari lokasi Tiny File Manager di STB lalu buka">TinyFM LuCI</button>
+   </div>
+   <div class="card">
+    <div class="fm-toolbar">
+     <div class="fm-crumb" id="fcrumb"></div>
+     <div class="fm-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="fsearch" placeholder="Cari nama file/folder..." oninput="renderFiles()">
+     </div>
+     <input id="fpath" value="/" style="flex:none;width:210px" title="Ketik path lalu Enter">
+     <button class="btn" onclick="fileList(this)">Buka</button>
+    </div>
+    <div class="fm-meta" id="tinyfmInfo">Tiny File Manager: belum dicari. Klik TinyFM LuCI, aplikasi memindai jalur menu di STB (system/Nas/dll) lalu membuka lokasi yang ketemu.</div>
+    <div class="fm-meta" id="fmeta">Membuka folder...</div>
+    <div id="files"></div>
+    <div class="fm-drop" id="fdrop" onclick="$('fup').click()">
+     Seret &amp; letakkan file dari PC ke sini untuk upload ke folder ini, atau klik untuk memilih file (bisa banyak sekaligus).
+    </div>
+    <input id="fup" type="file" multiple style="display:none" onchange="fileUploadFiles(this.files);this.value=''">
+   </div>
+  </section>
+
+  <!-- PENGATURAN -->
+  <section class="page" id="page-pengaturan">
+   <div class="topbar">
+    <div><h2>Pengaturan Koneksi</h2><div class="sub">Isi sekali, tersimpan aman di PC ini saja. Dua alamat: Lokal dan Jauh.</div></div>
+   </div>
+   <div class="card">
+    <div class="formgrid">
+     <div><label>Alamat Lokal STB (LAN, tanpa Tailscale)</label><input id="hostLocal" placeholder="192.168.1.1"></div>
+     <div><label>Alamat Jauh STB (Tailscale)</label><input id="hostRemote" placeholder="100.x.x.x"></div>
+     <div><label>Pengguna SSH</label><input id="user" value="root"></div>
+     <div><label>Password SSH</label><input id="password" type="password" placeholder="password root STB"></div>
+     <div><label>Kunci JarvisWrt (dari perintah: jarviswrt key)</label><input id="key" placeholder="kunci agen JarvisWrt"></div>
+     <div><label>File kunci SSH (opsional, kosongkan bila pakai password)</label><input id="keyfile" placeholder="C:\Users\...\id_ed25519"></div>
+    </div>
+    <div class="btnrow">
+     <button class="btn ok big" onclick="saveCfg(this)">Simpan Pengaturan</button>
+     <button class="btn" onclick="testConn(this)">Tes Koneksi + Cek Status</button>
+     <button class="btn ghost" onclick="togglePass(this)">Tampilkan/Sembunyikan Password</button>
+    </div>
+    <p class="desc" style="margin-top:16px">Catatan: deteksi otomatis hanya mengecek port SSH terbuka dan mengutamakan Lokal. Di WiFi orang lain, 192.168.1.1 bisa saja router lain, jadi periksa nama STB di Dashboard sesudah Cek Status.</p>
+   </div>
+  </section>
+
+  <!-- DAYA -->
+  <section class="page" id="page-daya">
+   <div class="topbar">
+    <div><h2>Daya STB</h2><div class="sub">Reboot dan matikan STB. Klik, jawab Ya/Batal, langsung jalan.</div></div>
+   </div>
+   <div class="grid cols2">
+    <div class="card">
+     <h3>Reboot STB</h3>
+     <p class="desc">STB menyala ulang. Saklar Remote tetap seperti terakhir kamu atur, tidak menyala sendiri.</p>
+     <button class="btn warn big" onclick="power(this,'reboot')">Reboot STB Sekarang</button>
+    </div>
+    <div class="card dangerzone">
+     <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg>Matikan STB</h3>
+     <p class="desc">STB mati total dan hanya bisa dinyalakan lagi dengan mencabut-colok adaptor atau tombol power fisik.</p>
+     <button class="btn danger big" onclick="power(this,'poweroff')">Matikan STB Sekarang</button>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div id="toasts"></div>
+<div class="overlay" id="overlay"><div class="modal">
+ <h3 id="mtitle">Konfirmasi</h3><p id="mtext"></p>
+ <div id="minputwrap" style="display:none"><input id="minput"></div>
+ <div class="btnrow">
+  <button class="btn ghost" id="mcancel">Batal</button>
+  <button class="btn" id="mok">Ya, Lanjutkan</button>
+ </div>
+</div></div>
+<div id="stopped"><div class="box">
+ <img src="data:image/png;base64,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" alt="Logo JarvisWrt">
+ <h2>JarvisWrt PC berhenti.</h2>
+ <p style="color:var(--muted);line-height:1.7">Semua proses di PC sudah ditutup bersih.<br>STB tidak dimatikan. Klik shortcut JarvisWrt PC lagi bila mau memakai.</p>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+const CROSS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="width:17px;height:17px"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+let cfg=JSON.parse(localStorage.getItem('jarviswrt-pc')||'{}');
+if(cfg.host&&!cfg.hostLocal&&!cfg.hostRemote){
+ if(/^100\./.test(cfg.host)||/\.ts\.net$/i.test(cfg.host))cfg.hostRemote=cfg.host;else cfg.hostLocal=cfg.host;}
+cfg.hostLocal=cfg.hostLocal||'192.168.1.1';cfg.hostRemote=cfg.hostRemote||'';
+cfg.mode=(cfg.mode==='remote')?'remote':'local';
+['hostLocal','hostRemote','user','password','key','keyfile'].forEach(k=>{if(cfg[k])$(k).value=cfg[k]});
+let lastStatus=null,curPath=localStorage.getItem('jarviswrt-pc-folder')||'/',parentPath='/',reach={local:null,remote:null};
+
+/* Ripple di SEMUA tombol */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);
+ const s=document.createElement('span');s.className='ripple';
+ s.style.width=s.style.height=d+'px';
+ s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+ b.appendChild(s);setTimeout(()=>s.remove(),600);
+});
+/* Navigasi sidebar beranimasi */
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+ const pg=$('page-'+b.dataset.page);void pg.offsetWidth;pg.classList.add('show');
+ $('main').scrollTop=0;
+ if(b.dataset.page==='file'&&!fileLoaded)fileList(null,curPath);
+ if(b.dataset.page==='layanan'){if(cfg.key||cfg.password||cfg.keyfile)refresh(null);else refreshWifiAuto();}
+}));
+function goPage(name){document.querySelector('#nav button[data-page="'+name+'"]').click();}
+
+/* Animasi tombol: tekan -> loading Sedang ... -> berhasil hijau / gagal merah */
+function btnStart(btn,label){
+ if(!btn)return null;
+ if(btn.dataset.busy)return null;
+ btn.dataset.busy='1';btn.dataset.orig=btn.innerHTML;
+ btn.disabled=true;btn.classList.add('loading');
+ btn.innerHTML='<span class="spinner"></span> Sedang '+label+'...';
+ return function(ok,text){
+  btn.classList.remove('loading');
+  btn.classList.add(ok?'success':'fail');
+  btn.innerHTML=(ok?CHECK:CROSS)+' '+(text||(ok?'Berhasil':'Gagal'));
+  setTimeout(()=>{btn.classList.remove('success','fail');btn.innerHTML=btn.dataset.orig;
+   btn.disabled=false;delete btn.dataset.busy;},1700);
+ };
+}
+async function act(btn,label,fn,okText){
+ const done=btnStart(btn,label);if(!done)return null;
+ try{const r=await fn();done(true,okText);return r;}
+ catch(e){done(false,'Gagal');toast(e.message,'err');activity('Gagal: '+e.message);return null;}
+}
+function toast(text,kind){
+ const t=document.createElement('div');t.className='toast '+(kind||'');
+ t.innerHTML='<div>'+(kind==='err'?CROSS:CHECK)+'</div><div>'+escapeHtml(text)+'</div>';
+ $('toasts').appendChild(t);
+ setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),380);},4200);
+}
+function activity(t){$('activity').textContent=t;}
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Modal konfirmasi / isian, beranimasi */
+let modalResolve=null;
+function showModal(title,text,okLabel,danger,withInput){
+ $('mtitle').textContent=title;$('mtext').textContent=text;
+ const ok=$('mok');ok.textContent=okLabel||'Ya, Lanjutkan';
+ ok.className='btn '+(danger?'danger':'ok');
+ $('minputwrap').style.display=withInput?'block':'none';
+ if(withInput)$('minput').value='';
+ $('overlay').classList.add('show');
+ if(withInput)setTimeout(()=>$('minput').focus(),80);
+ return new Promise(res=>{modalResolve=res;});
+}
+function closeModal(v){$('overlay').classList.remove('show');if(modalResolve)modalResolve(v);modalResolve=null;}
+$('mcancel').onclick=()=>closeModal(null);
+$('mok').onclick=()=>closeModal($('minputwrap').style.display==='none'?true:$('minput').value.trim());
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal(null);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal(null);
+ if(e.key==='Enter'&&$('overlay').classList.contains('show'))$('mok').click();});
+
+function activeHost(){return cfg.mode==='remote'?cfg.hostRemote:cfg.hostLocal;}
+function modeLabel(m){return m==='remote'?'Jauh (Tailscale)':'Lokal (LAN)';}
+function collectCfg(){const mode=cfg.mode;cfg={mode};
+ ['hostLocal','hostRemote','user','password','key','keyfile'].forEach(k=>cfg[k]=$(k).value.trim());
+ cfg.host=activeHost();localStorage.setItem('jarviswrt-pc',JSON.stringify(cfg));renderConn();}
+function renderConn(){
+ const h=activeHost(),r=reach[cfg.mode];
+ const b=$('connbadge');
+ b.innerHTML='<span class="dot '+(r===true?'on':r===false?'off':'')+'"></span>'+modeLabel(cfg.mode)+' - '+(h||'alamat kosong')+(r===true?' - terjangkau':r===false?' - TIDAK terjangkau':'');
+ b.className='badge '+(r===true?'on':r===false?'off':'');
+ $('btnLocal').classList.toggle('active',cfg.mode==='local');
+ if(typeof paintLuciTerminal==='function')paintLuciTerminal();
+ $('btnRemote').classList.toggle('active',cfg.mode==='remote');
+ $('conninfo').innerHTML='<span class="dot '+(r===true?'on':r===false?'off':'')+'"></span>Aktif: <b style="color:var(--text)">'+modeLabel(cfg.mode)+'</b> - '+escapeHtml(h||'(belum diisi)')+
+  (reach.local!=null||reach.remote!=null?'<br>Lokal: '+(reach.local?'terjangkau':'tidak')+' &middot; Jauh: '+(reach.remote?'terjangkau':'tidak'):'');
+}
+async function probeHosts(){
+ collectCfg();const hosts=[cfg.hostLocal,cfg.hostRemote].filter(Boolean);
+ if(!hosts.length)return reach;
+ try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),1500);
+  const r=await fetch('/probe',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,
+   body:JSON.stringify({hosts})});clearTimeout(tm);const j=await r.json();
+  (j.results||[]).forEach(x=>{if(x.host===cfg.hostLocal)reach.local=!!x.reachable;
+   if(x.host===cfg.hostRemote)reach.remote=!!x.reachable;});
+ }catch(e){}
+ if(!cfg.hostLocal)reach.local=false;if(!cfg.hostRemote)reach.remote=false;
+ renderConn();return reach;
+}
+async function pickMode(btn,m){
+ cfg.mode=m;collectCfg();
+ await act(btn,'mengecek '+modeLabel(m),async()=>{
+  await probeHosts();
+  if(!reach[m])throw new Error('Alamat '+modeLabel(m)+' ('+(activeHost()||'kosong')+') tidak terjangkau. '+
+   (m==='local'?'Pastikan PC satu jaringan LAN dengan STB, atau pilih Jauh.':'Pastikan Tailscale PC menyala, atau pilih Lokal.'));
+  activity('Terhubung lewat '+modeLabel(m)+' - '+activeHost());
+  toast('Terhubung lewat '+modeLabel(m)+' - '+activeHost(),'ok');
+  if(cfg.key||cfg.password||cfg.keyfile)refresh(null);
+  fileLoaded=false;
+  if($('page-file').classList.contains('show'))fileList(null,curPath);
+ },'Terhubung');
+}
+async function autoDetect(btn,manual){
+ await act(btn,'mendeteksi koneksi',async()=>{
+  await probeHosts();
+  if(reach.local)cfg.mode='local';else if(reach.remote)cfg.mode='remote';
+  collectCfg();
+  if(!(reach.local||reach.remote))throw new Error('STB tidak terjangkau lewat Lokal ('+cfg.hostLocal+') maupun Jauh ('+(cfg.hostRemote||'belum diisi')+'). Periksa STB menyala, PC satu LAN untuk Lokal, Tailscale menyala untuk Jauh.');
+  activity('Koneksi aktif: '+modeLabel(cfg.mode)+' - '+activeHost()+(cfg.mode==='local'?' (Lokal terjangkau, diutamakan)':''));
+  if(manual)toast('Koneksi aktif: '+modeLabel(cfg.mode),'ok');
+  if(cfg.key||cfg.password||cfg.keyfile)refresh(null);
+ },'Terdeteksi');
+}
+async function saveCfg(btn){
+ await act(btn,'menyimpan',async()=>{
+  collectCfg();await probeHosts();
+  activity('Pengaturan tersimpan di PC ini. Koneksi aktif: '+modeLabel(cfg.mode)+' '+activeHost());
+  toast('Pengaturan tersimpan. Koneksi aktif: '+modeLabel(cfg.mode),'ok');
+ },'Tersimpan');
+}
+async function testConn(btn){
+ await act(btn,'mengetes koneksi',async()=>{
+  collectCfg();await probeHosts();
+  if(!reach[cfg.mode])throw new Error(modeLabel(cfg.mode)+' ('+(activeHost()||'kosong')+') tidak terjangkau.');
+  const j=await cmdRaw('status');
+  renderStatus(j.data);
+  toast('Koneksi bagus, STB menjawab.','ok');
+ },'Koneksi Bagus');
+}
+function togglePass(btn){
+ const p=$('password');p.type=p.type==='password'?'text':'password';
+ const done=btnStart(btn,'mengubah tampilan');if(done)setTimeout(()=>done(true,p.type==='text'?'Password Tampil':'Password Sembunyi'),250);
+}
+async function bridge(payload){
+ collectCfg();
+ const send=async extra=>{
+  const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(Object.assign({host:activeHost(),mode:cfg.mode,user:cfg.user,password:cfg.password,keyfile:cfg.keyfile},payload,extra||{}))});
+  return r.json();
+ };
+ let j=await send();
+ if(j.ok&&j.note){activity(j.note);toast(j.note,'ok');}
+ if(!j.ok)throw new Error(j.error||'Gagal');return j.output;
+}
+async function cmdRaw(c,extra){
+ const out=await bridge({remote:'jarviswrt-cmd',stdin:JSON.stringify(Object.assign({key:cfg.key,cmd:c},extra||{}))});
+ const j=JSON.parse(out.trim().split('\n').pop());
+ if(!j.ok&&!(j.error==='need_confirm'&&j.token))
+  throw new Error(j.message||j.error||'Perintah gagal');
+ return j;
+}
+async function cmdBtn(btn,c,label,okText,extra){
+ return act(btn,label.toLowerCase(),async()=>{
+  const j=await cmdRaw(c,extra);
+  activity(j.message||(label+' berhasil.'));
+  toast(j.message||(label+' berhasil.'),'ok');
+  return j;
+ },okText||'Berhasil');
+}
+async function switchRemote(btn,v){
+ const sw=$('bigswitch');sw.classList.add('loading');
+ const r=await act(btn,v==='on'?'menyalakan Remote':'mematikan Remote',async()=>{
+  const out=await bridge({remote:'jarviswrt '+v});
+  activity((out||'').trim()||('Remote '+v.toUpperCase()));
+  toast(v==='on'?'Remote dinyalakan.':'Remote dimatikan.','ok');
+ },v==='on'?'Remote ON':'Remote OFF');
+ sw.classList.remove('loading');
+ if(r!==null)setTimeout(()=>refresh(null),700);
+}
+function toggleRemote(btn){
+ const on=$('bigswitch').classList.contains('on');
+ switchRemote(null,on?'off':'on');
+}
+/* Buka Web UI LuCI + Terminal SSH ikut aturan pengguna: terang
+   berwarna bila aktif untuk jalur saat ini, gelap redup bila
+   tidak aktif. LuCI jalur Lokal (LAN) selalu jalan; jalur Jauh
+   hanya bila mode Web UI + webui enable + benar mendengarkan.
+   Terminal terang bila port SSH jalur aktif terjangkau (probe)
+   atau status berhasil dibaca lewat SSH itu sendiri -- di mode
+   Terminal+File terminal memang aktif. Jangan hanya percaya
+   ssh_listening agen lama: di STB pengguna terminal terbukti masuk
+   tetapi tombolnya gelap TIDAK AKTIF. */
+function paintLuciTerminal(){
+ const d=lastStatus;
+ const luciActive=!!d&&(cfg.mode==='local'||!!d.webui_listening);
+ const termActive=reach[cfg.mode]===true||(!!d&&reach[cfg.mode]!==false);
+ paintChoice($('openLuciBtn'),luciActive);
+ paintChoice($('openTerminalBtn'),termActive);
+ const lb=$('openLuciBtn'),tb=$('openTerminalBtn');
+ if(lb)lb.textContent='Buka Web UI LuCI'+(d?(luciActive?' - AKTIF':' - TIDAK AKTIF'):'');
+ if(tb)tb.textContent='Terminal SSH'+((d||reach[cfg.mode]!=null)?(termActive?' - AKTIF':' - TIDAK AKTIF'):'');
+}
+let lastWifi=null,wifiRefreshing=false;
+function paintWifi(on,label){
+ lastWifi=!!on;
+ paintChoice($('wifiOnBtn'),on);
+ paintChoice($('wifiOffBtn'),!on);
+ const el=$('wifiState');
+ if(el)el.textContent='Status WiFi STB: '+(label||(on?'HIDUP':'MATI'))+'. Yang aktif terang, yang tidak aktif gelap.';
+}
+function paintWifiState(w){
+ if(!w||w.present===false){
+  lastWifi=null;
+  paintChoice($('wifiOnBtn'),false);paintChoice($('wifiOffBtn'),false);
+  const el=$('wifiState');if(el)el.textContent='Status WiFi STB: tidak ada radio WiFi terdeteksi.';
+  return;
+ }
+ const on=!!(w.enabled||w.running);
+ paintWifi(on,w.running?'HIDUP':(w.enabled?'AKTIF (interface belum up)':'MATI'));
+}
+async function refreshWifiAuto(){
+ if(wifiRefreshing)return;
+ collectCfg();
+ const el=$('wifiState');
+ if(!cfg.password&&!cfg.keyfile){
+  if(el)el.textContent='Status WiFi: isi password SSH di Pengaturan, status dibaca otomatis.';
+  return;
+ }
+ wifiRefreshing=true;
+ if(el&&lastWifi==null)el.textContent='Status WiFi: membaca otomatis dari STB...';
+ try{
+  const out=await bridge({remote:'wifi-status'});
+  const line=(out||'').trim().split('\n').pop();
+  paintWifiState(JSON.parse(line));
+ }catch(e){
+  if(el)el.textContent='Status WiFi belum terbaca otomatis: '+e.message;
+  if(lastWifi==null){paintChoice($('wifiOnBtn'),false);paintChoice($('wifiOffBtn'),false);}
+ }finally{wifiRefreshing=false;}
+}
+function paintChoice(btn,active){
+ if(!btn)return;
+ btn.classList.toggle('choice-on',!!active);
+ btn.classList.toggle('choice-off',!active);
+}
+async function setWebui(btn,c){
+ if(c==='webui_on'&&lastStatus&&lastStatus.access_mode==='termfile'){
+  toast('Mode Hanya Terminal+File: Web UI LuCI sengaja tidak bisa di-enable dari jauh. Ganti mode ke Web UI LuCI dulu.','err');
+  activity('Enable Web UI ditolak: mode Hanya Terminal+File aktif.');
+  return;
+ }
+ const j=await cmdBtn(btn,c,c==='webui_on'?'Enable Web UI LuCI':'Disable Web UI LuCI',
+  c==='webui_on'?'Web UI ON':'Web UI OFF');
+ if(j)setTimeout(()=>refresh(null),700);
+}
+async function setMode(btn,c,label){
+ const j=await cmdBtn(btn,c,'Mengatur mode '+label,'Mode Aktif');
+ if(j)setTimeout(()=>refresh(null),700);
+}
+async function sysCmd(btn,c,label){
+ if(c==='wifi_off'||c==='restart_rpcd'){
+  const ok=await showModal(label+'?','Aksi ini bisa memutus koneksi sesaat. '+(c==='wifi_off'?'WiFi STB akan mati; bila kamu terhubung lewat WiFi itu, koneksi ikut putus.':''),'Ya, '+label,true);
+  if(!ok)return;
+ }
+ let j;
+ if(c.startsWith('restart_')&&c!=='restart_nikki'){
+  const k=c.slice(8);
+  j=await act(btn,label.toLowerCase(),async()=>{
+   const out=await bridge({remote:'svc:'+k+':restart'});
+   const r=JSON.parse((out||'').trim().split('\n').pop());
+   if(!r.ok)throw new Error(r.message||(label+' gagal.'));
+   activity(r.message);toast(r.message,'ok');return r;
+  },'Berhasil');
+ }else j=await cmdBtn(btn,c,label);
+ if(j&&(c==='wifi_on'||c==='wifi_off')){
+  if(j.data&&j.data.wifi)paintWifiState(j.data.wifi);else paintWifi(c==='wifi_on');
+ }
+ if(j)setTimeout(()=>refresh(null),1500);
+}
+function fmtUp(s){if(s==null)return '-';const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+ return (d?d+' hari ':'')+h+' jam '+m+' menit';}
+function statCard(k,v,s,barPct){
+ return '<div class="card stat"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+
+  (s?'<div class="s">'+s+'</div>':'')+
+  (barPct!=null?'<div class="bar"><i style="width:'+Math.min(100,Math.max(0,barPct))+'%"></i></div>':'')+'</div>';
+}
+function badge(v){return '<span class="badge '+(v?'on':'off')+'">'+(v?'AKTIF':'MATI')+'</span>';}
+let statusRefreshing=false,statusRefreshQueued=false;
+async function refresh(btn){
+ if(statusRefreshing){statusRefreshQueued=true;return;}
+ statusRefreshing=true;
+ const run=async()=>{
+  const j=await cmdRaw('status');renderStatus(j.data);
+  activity('Status STB diperbarui: '+(j.data.hostname||'STB')+', Remote '+(j.data.remote_enabled?'ON':'OFF')+', mode '+(j.data.access_mode==='termfile'?'Terminal+File':'Web UI LuCI')+'.');
+ };
+ try{
+  if(btn)await act(btn,'mengecek status STB',run,'Status Terbaru');
+  else{try{await run();}catch(e){activity('Gagal cek status: '+e.message);refreshWifiAuto();}}
+ }finally{
+  statusRefreshing=false;
+  if(statusRefreshQueued){statusRefreshQueued=false;setTimeout(()=>refresh(null),80);}
+ }
+}
+function renderStatus(d){
+ lastStatus=d;
+ const memPct=d.mem_total_kb?Math.round(100*(1-d.mem_avail_kb/d.mem_total_kb)):null;
+ $('stats').innerHTML=
+  statCard('Hostname',escapeHtml(d.hostname||'-'),'Agen JarvisWrt '+escapeHtml(d.agent||'-'))+
+  statCard('Uptime',fmtUp(d.uptime_s),'sejak STB menyala')+
+  statCard('RAM',memPct==null?'-':memPct+'% terpakai',d.mem_total_kb?Math.round(d.mem_avail_kb/1024)+' MB bebas dari '+Math.round(d.mem_total_kb/1024)+' MB':'',memPct)+
+  statCard('Suhu',d.temp_c==null?'-':d.temp_c+' C',d.temp_c==null?'sensor tidak terbaca':(d.temp_c>=75?'panas, periksa ventilasi':'normal'))+
+  statCard('WAN',escapeHtml((d.wan_iface||'-')+' '+(d.wan_ip||'')),'jalur internet aktif')+
+  statCard('Tailscale',escapeHtml(d.tailscale_ip||'-'),d.tailscale_ip?'alamat Jauh STB':'belum ada / mati')+
+  statCard('Perangkat',d.devices_count==null?'-':d.devices_count,'terhubung ke STB')+
+  statCard('Parental',escapeHtml(d.parental||'-'),'dzaparental')+
+  statCard('Remote',badge(d.remote_enabled),'saklar manual JarvisWrt')+
+  statCard('Mode Akses',d.access_mode==='termfile'?'Terminal+File':'Web UI LuCI','dari HP/PC')+
+  statCard('Web UI LuCI',badge(d.webui_listening),escapeHtml(d.webui_state||''));
+ const on=!!d.remote_enabled;
+ $('bigswitch').classList.toggle('on',on);
+ $('switchlabel').textContent=on?'Remote ON':'Remote OFF';
+ $('switchlabel').style.color=on?'var(--green2)':'var(--amber)';
+ $('switchsub').textContent=on?'Aplikasi HP/PC boleh mengirim perintah whitelist lewat SSH yang sudah ada. Klik saklar untuk mematikan.':'Jarvis diam, STB boot bersih. Klik saklar untuk menyalakan Remote.';
+ const termfile=d.access_mode==='termfile';
+ $('modelabel').textContent='Mode saat ini: '+(termfile?'Hanya Terminal+File (LuCI tertutup dari Tailscale)':'Web UI LuCI')+'. Yang aktif terang, yang tidak aktif gelap.';
+ paintChoice($('modeWebuiBtn'),!termfile);
+ paintChoice($('modeTermfileBtn'),termfile);
+ paintChoice($('remoteOnBtn'),on);
+ paintChoice($('remoteOffBtn'),!on);
+ const webuiOn=!!d.webui_enabled;
+ $('webuilabel').textContent=termfile
+  ?'Web UI LuCI via Tailscale: TIDAK BISA di-enable di mode Hanya Terminal+File (sengaja ditutup). Disable tetap bisa. LuCI lokal via LAN tetap jalan.'
+  :'Web UI LuCI via Tailscale: '+(webuiOn?'ENABLE (aktif)':'DISABLE (mati)')+'. Enable/disable dari sini, saklar Remote harus ON.';
+ paintChoice($('webuiOnBtn'),webuiOn&&!termfile);
+ paintChoice($('webuiOffBtn'),!webuiOn||termfile);
+ paintLuciTerminal();
+ $('lastcheck').textContent='Terakhir dicek '+new Date().toLocaleTimeString('id-ID')+' lewat '+modeLabel(cfg.mode)+' - '+activeHost();
+ if(d.wifi&&typeof d.wifi.enabled==='boolean')paintWifiState(d.wifi);
+ /* Selalu baca ulang langsung dari STB: WiFi hidup otomatis
+    tombol ON terang, tanpa klik dan tanpa menunggu agen baru. */
+ refreshWifiAuto();
+ renderServices(d.services||{});
+ const tf=d.tinyfm||{};
+ if(tf.luci_detected&&tf.luci_path){
+  $('tinyfmInfo').textContent='Tiny File Manager terdeteksi agen di /cgi-bin/luci/'+tf.luci_path+' - klik TinyFM LuCI untuk membuka.';
+  paintChoice($('tinyfmBtn'),true);
+ }else if(tf.installed){
+  $('tinyfmInfo').textContent='Tiny File Manager terpasang, jalur menu belum terdeteksi agen. Klik TinyFM LuCI, aplikasi memindai berurutan: admin/system/tinyfm, admin/Nas/tinyfm, dan variasi lain.';
+  paintChoice($('tinyfmBtn'),false);
+ }
+}
+function renderServices(s){
+ const meta={openclash:['OpenClash','#7c3aed','OC'],tomato:['Tomato','#dc2626','TO'],nikki:['Nikki','#0891b2','NI'],adguard:['AdGuard Home','#059669','AG']};
+ let h='';
+ for(const k of Object.keys(meta)){
+  const v=s[k],m=meta[k];
+  if(!v||!v.installed){
+   h+='<div class="card svc"><div class="head"><div class="ico" style="background:#334155">'+m[2]+'</div><div><div class="name">'+m[0]+'</div><div class="state">tidak terpasang di STB</div></div></div><span class="badge">TIDAK TERPASANG</span></div>';
+   continue;
+  }
+  h+='<div class="card svc"><div class="head"><div class="ico" style="background:'+m[1]+'">'+m[2]+'</div><div><div class="name">'+m[0]+'</div><div class="state">'+(v.running?'sedang berjalan':'berhenti')+'</div></div><div style="flex:1"></div>'+badge(v.running)+'</div>'+
+   '<div class="btnrow"><button class="btn" onclick="svc(this,\''+k+'\',\'restart\')">Restart</button>'+
+   '<button class="btn ok'+(v.enabled?' choice-on':' choice-off')+'" onclick="svc(this,\''+k+'\',\'enable\')">Enable</button>'+
+   '<button class="btn warn'+(v.enabled?' choice-off':' choice-on')+'" onclick="svc(this,\''+k+'\',\'disable\')">Disable</button></div></div>';
+ }
+ $('services').innerHTML=h;
+}
+async function svc(btn,k,a){
+ if(a==='disable'){
+  const ok=await showModal('Matikan '+k+'?',k==='nikki'?'Internet modem bisa putus karena tunnel Nikki yang dipakai STB ini. Yakin mematikan Nikki?':'Layanan '+k+' akan dimatikan dan tidak menyala sendiri saat boot.','Ya, Matikan',true);
+  if(!ok)return;
+ }
+ /* v4.0: aksi layanan langsung dari PC + verifikasi proses di
+    STB. Berhasil hanya bila proses benar jalan/berhenti; badge
+    dimuat ulang dari status sebenarnya. */
+ const label=(a==='restart'?'Restart ':a==='enable'?'Enable ':'Disable ')+k;
+ const j=await act(btn,label.toLowerCase(),async()=>{
+  const out=await bridge({remote:'svc:'+k+':'+a});
+  const r=JSON.parse((out||'').trim().split('\n').pop());
+  if(!r.ok)throw new Error(r.message||(label+' gagal.'));
+  activity(r.message);toast(r.message,'ok');return r;
+ },'Berhasil');
+ if(j)setTimeout(()=>refresh(null),600); else setTimeout(()=>refresh(null),600);
+}
+async function openLuci(btn){
+ await act(btn,'membuka Web UI LuCI',async()=>{
+  collectCfg();
+  if(cfg.mode==='remote'&&lastStatus&&lastStatus.access_mode==='termfile')
+   throw new Error('Mode Hanya Terminal+File: Web UI LuCI tertutup dari Tailscale. Ganti mode dulu, atau pakai Lokal.');
+  if(!activeHost())throw new Error('Alamat '+modeLabel(cfg.mode)+' belum diisi di Pengaturan.');
+  window.open('http://'+activeHost()+'/cgi-bin/luci/','_blank');
+  activity('Web UI LuCI dibuka: http://'+activeHost()+'/cgi-bin/luci/');
+ },'LuCI Terbuka');
+}
+async function openTinyFm(btn){
+ await act(btn,'mencari Tiny File Manager di STB',async()=>{
+  collectCfg();
+  if(cfg.mode==='remote'&&lastStatus&&lastStatus.access_mode==='termfile')
+   throw new Error('Mode Hanya Terminal+File: LuCI/TinyFM tertutup dari Tailscale. Ganti mode dulu, atau pakai Lokal. File Manager native di halaman ini tetap jalan.');
+  if(!activeHost())throw new Error('Alamat '+modeLabel(cfg.mode)+' belum diisi di Pengaturan.');
+  const tf=(lastStatus&&lastStatus.tinyfm)||{};
+  const agentPath=(tf.luci_detected&&tf.luci_path)?tf.luci_path:'';
+  $('tinyfmInfo').textContent='Sedang memindai jalur Tiny File Manager di STB...';
+  const r=await fetch('/tinyfm-detect',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({host:activeHost(),agentPath:agentPath})});
+  const j=await r.json();
+  if(!j.ok){
+   $('tinyfmInfo').textContent='Tiny File Manager tidak ketemu. Sudah dicoba berurutan: '+(j.tried||[]).map(s=>'/cgi-bin/luci/'+s).join(', ')+'.';
+   paintChoice($('tinyfmBtn'),false);
+   throw new Error('Tiny File Manager tidak ketemu di jalur yang dikenal. Lihat daftar yang sudah dicoba di halaman File Manager.');
+  }
+  $('tinyfmInfo').textContent='Tiny File Manager ketemu di /cgi-bin/luci/'+j.path+' - dibuka di jendela baru.';
+  paintChoice($('tinyfmBtn'),true);
+  window.open(j.url,'_blank');
+  activity('Tiny File Manager dibuka: '+j.url);
+ },'TinyFM Terbuka');
+}
+async function openTerminal(btn){
+ await act(btn,'membuka Terminal SSH',async()=>{
+  await bridge({remote:'terminal'});
+  activity('Terminal SSH dibuka di jendela baru ('+activeHost()+').');
+  toast('Terminal SSH dibuka.','ok');
+ },'Terminal Terbuka');
+}
+async function power(btn,c){
+ const isReboot=c==='reboot';
+ /* Satu dialog jelas Ya/Batal. Token keamanan agen ditukar
+    otomatis di belakang layar sesudah Ya: tidak ada dialog
+    kedua, tidak ada hitung mundur yang membingungkan. */
+ const ok=await showModal(
+  isReboot?'Yakin reboot STB sekarang?':'Yakin matikan STB sekarang?',
+  isReboot?'STB akan menyala ulang. Internet dan WiFi putus 1-2 menit sampai STB menyala lagi.'
+          :'STB akan mati total. Menyalakan lagi harus dari adaptor/tombol power fisik.',
+  'Ya',true);
+ if(!ok)return;
+ await act(btn,isReboot?'mereboot STB':'mematikan STB',async()=>{
+  let j=await cmdRaw(c);
+  if(j.token)j=await cmdRaw(c,{confirm:j.token});
+  activity(isReboot?'Reboot terkirim. Tunggu STB menyala lagi, lalu Cek Status.':'STB dimatikan. Nyalakan lagi manual dari adaptornya.');
+  toast(isReboot?'STB sedang reboot.':'STB dimatikan.','ok');
+ },isReboot?'Reboot Terkirim':'Terkirim');
+}
+function fmtSize(n){if(n==null)return '-';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';
+ if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
+function fmtDate(epoch){if(!epoch)return '-';const d=new Date(epoch*1000);
+ const p=x=>String(x).padStart(2,'0');
+ return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
+const ICO_FOLDER='<svg viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const ICO_FILE='<svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5"/></svg>';
+const ICO_LINK='<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/></svg>';
+const ICO_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>';
+const ICO_OPEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>';
+const ICO_RENAME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg>';
+const ICO_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v6M14 11v6"/></svg>';
+let fileEntries=[],fileLoaded=false,fileSort={key:'name',dir:1},fileTruncated=false;
+function joinPath(dir,name){return (dir==='/'?'':dir)+'/'+name;}
+function renderCrumb(){
+ const parts=curPath.split('/').filter(Boolean);
+ let h='<button onclick="fileList(this,\'/\')" title="Folder utama (root)">/</button>';
+ let acc='';
+ for(const part of parts){acc+='/'+part;
+  h+='<span class="sep">/</span><button onclick="fileList(this,\''+escapeHtml(acc).replace(/'/g,'')+'\')">'+escapeHtml(part)+'</button>';}
+ $('fcrumb').innerHTML=h;
+}
+function sortFiles(key){
+ if(fileSort.key===key)fileSort.dir*=-1;else fileSort={key:key,dir:1};
+ renderFiles();
+}
+function renderFiles(){
+ renderCrumb();
+ const q=($('fsearch').value||'').trim().toLowerCase();
+ let rows=fileEntries.filter(e=>!q||e.name.toLowerCase().includes(q));
+ const k=fileSort.key,dir=fileSort.dir;
+ rows.sort((a,b)=>{
+  const da=a.type==='dir'?0:1,db=b.type==='dir'?0:1;
+  if(da!==db)return da-db;
+  let va,vb;
+  if(k==='size'){va=a.size||0;vb=b.size||0;}
+  else if(k==='mtime'){va=a.mtime||0;vb=b.mtime||0;}
+  else if(k==='perms'){va=a.perms||'';vb=b.perms||'';}
+  else if(k==='owner'){va=a.owner||'';vb=b.owner||'';}
+  else{va=a.name.toLowerCase();vb=b.name.toLowerCase();}
+  return (va<vb?-1:va>vb?1:0)*dir;
+ });
+ const dirs=fileEntries.filter(e=>e.type==='dir').length;
+ $('fmeta').innerHTML='<span>Folder: <b>'+escapeHtml(curPath)+'</b></span><span>'+fileEntries.length+' isi ('+dirs+' folder, '+(fileEntries.length-dirs)+' file)</span>'+
+  (q?'<span>hasil cari: <b>'+rows.length+'</b></span>':'')+
+  (fileTruncated?'<span style="color:var(--amber)">ditampilkan 500 pertama</span>':'')+
+  '<span>Klik judul kolom untuk mengurutkan.</span>';
+ const arrow=key=>fileSort.key===key?'<span class="arrow">'+(fileSort.dir>0?'^':'v')+'</span>':'';
+ let h='<div class="fm-wrap"><table><thead><tr>'+
+  '<th onclick="sortFiles(\'name\')">Name'+arrow('name')+'</th>'+
+  '<th onclick="sortFiles(\'size\')">Size'+arrow('size')+'</th>'+
+  '<th onclick="sortFiles(\'mtime\')">Modified'+arrow('mtime')+'</th>'+
+  '<th onclick="sortFiles(\'perms\')">Perms'+arrow('perms')+'</th>'+
+  '<th onclick="sortFiles(\'owner\')">Owner'+arrow('owner')+'</th>'+
+  '<th>Actions</th></tr></thead><tbody>';
+ if(curPath!=='/'){
+  h+='<tr class="fm-parent"><td><button class="fm-name" onclick="fileList(this,\''+escapeHtml(parentPath).replace(/'/g,'')+'\')">'+ICO_FOLDER+'.. <span class="target">(parent directory)</span></button></td>'+
+   '<td>Folder</td><td>-</td><td class="fm-perms">-</td><td class="fm-owner">-</td><td></td></tr>';
+ }
+ if(!rows.length){
+  h+='<tr><td colspan="6"><div class="empty">'+(q?'Tidak ada yang cocok dengan pencarian "'+escapeHtml(q)+'".':'Folder ini kosong.')+'</div></td></tr>';
+ }
+ rows.forEach((e,i)=>{
+  const p=joinPath(curPath,e.name),ep=escapeHtml(p).replace(/'/g,'');
+  const en=escapeHtml(e.name).replace(/'/g,'');
+  const ico=e.type==='dir'?ICO_FOLDER:(e.type==='link'?ICO_LINK:ICO_FILE);
+  const nameClick=e.type==='dir'
+   ?'onclick="fileList(this,\''+ep+'\')" title="Masuk folder"'
+   :'onclick="fileDownload(this,\''+ep+'\',\''+en+'\')" title="Download file"';
+  h+='<tr class="fm-rowin" style="animation-delay:'+Math.min(i*18,360)+'ms">'+
+   '<td><button class="fm-name" '+nameClick+'>'+ico+'<span>'+escapeHtml(e.name)+
+    (e.target?' <span class="target">-&gt; '+escapeHtml(e.target)+'</span>':'')+'</span></button></td>'+
+   '<td>'+(e.type==='dir'?'Folder':fmtSize(e.size))+'</td>'+
+   '<td>'+fmtDate(e.mtime)+'</td>'+
+   '<td class="fm-perms">'+escapeHtml(e.perms||'-')+'</td>'+
+   '<td class="fm-owner">'+escapeHtml(e.owner||'-')+'</td>'+
+   '<td><div class="fm-actions">'+
+    (e.type==='dir'
+     ?'<button class="iconbtn blue" title="Buka folder" onclick="fileList(this,\''+ep+'\')">'+ICO_OPEN+'</button>'
+     :'<button class="iconbtn blue" title="Download" onclick="fileDownload(this,\''+ep+'\',\''+en+'\')">'+ICO_DL+'</button>')+
+    '<button class="iconbtn violet" title="Ganti nama (rename)" onclick="fileRename(this,\''+ep+'\',\''+en+'\')">'+ICO_RENAME+'</button>'+
+    '<button class="iconbtn red" title="Hapus" onclick="fileDelete(this,\''+ep+'\','+(e.type==='dir')+')">'+ICO_TRASH+'</button>'+
+   '</div></td></tr>';
+ });
+ h+='</tbody></table></div>';
+ $('files').innerHTML=h;
+}
+function fileSkeleton(){
+ let h='<div class="fm-wrap"><table><tbody>';
+ for(let i=0;i<9;i++)h+='<tr><td><div class="skel" style="width:'+(38+((i*13)%40))+'%"></div></td><td><div class="skel" style="width:64px"></div></td><td><div class="skel" style="width:110px"></div></td><td><div class="skel" style="width:52px"></div></td><td><div class="skel" style="width:76px"></div></td><td></td></tr>';
+ $('files').innerHTML=h+'</tbody></table></div>';
+ $('fmeta').innerHTML='Sedang memuat isi folder <b>'+escapeHtml(curPath)+'</b> dari STB...';
+}
+async function fileList(btn,path){
+ path=path||$('fpath').value.trim()||'/';
+ curPath=path;renderCrumb();fileSkeleton();
+ const r=await act(btn,'membuka folder '+path,async()=>{
+  const j=await cmdRaw('file_list',{path});
+  curPath=j.data.path;parentPath=j.data.parent||'/';
+  fileEntries=j.data.entries||[];fileTruncated=!!j.data.truncated;fileLoaded=true;
+  $('fpath').value=curPath;
+  localStorage.setItem('jarviswrt-pc-folder',curPath);
+  renderFiles();
+  activity('Folder '+curPath+' dibuka ('+fileEntries.length+' isi).');
+ },'Folder Terbuka');
+ if(r===null&&!fileLoaded){
+  $('fmeta').innerHTML='Gagal memuat folder.';
+  $('files').innerHTML='<div class="empty">Tidak bisa membaca folder STB.<br>Periksa: saklar Remote ON, pengaturan koneksi benar, agen JarvisWrt terpasang.<br><br>'+
+   '<button class="btn" onclick="fileList(this,curPath)">Coba Lagi</button></div>';
+ }
+}
+function fileUp(btn){fileList(btn,parentPath);}
+async function fileDownload(btn,path,name){
+ await act(btn,'mengunduh '+name,async()=>{
+  let offset=0;const chunks=[];
+  while(true){
+   const j=await cmdRaw('file_download',{path,offset});
+   const bin=atob(j.data.data_b64||'');const arr=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   chunks.push(arr);offset=j.data.next_offset;if(j.data.eof)break;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  activity('Download selesai: '+name);toast('Download selesai: '+name,'ok');
+ },'Terunduh');
+}
+async function fileUploadFiles(fileListObj){
+ const files=Array.from(fileListObj||[]);
+ if(!files.length)return;
+ for(const f of files){
+  const ok=await act(null,'mengunggah '+f.name,async()=>{
+   const buf=new Uint8Array(await f.arrayBuffer());
+   const path=joinPath(curPath,f.name);
+   let first=true;
+   for(let o=0;o<buf.length||first;o+=32768){
+    const part=buf.slice(o,o+32768);let bin='';
+    part.forEach(b=>bin+=String.fromCharCode(b));
+    await cmdRaw('file_upload',{path,confirm:first?'truncate':'append',data:btoa(bin)});
+    first=false;if(buf.length===0)break;
+   }
+   activity('Upload selesai: '+path);toast('Upload selesai: '+f.name,'ok');
+  },'Terunggah');
+  if(ok===null)break;
+ }
+ setTimeout(()=>fileList(null,curPath),350);
+}
+async function fileMkdir(btn){
+ const name=await showModal('Folder baru','Nama folder baru di '+curPath+':','Buat Folder',false,true);
+ if(!name)return;
+ const j=await cmdBtn(btn,'file_mkdir','Membuat folder '+name,'Folder Dibuat',{path:joinPath(curPath,name)});
+ if(j)setTimeout(()=>fileList(null,curPath),350);
+}
+async function fileRename(btn,path,oldName){
+ $('minput').value=oldName;
+ const name=await showModal('Ganti nama','Nama baru untuk '+path+':','Ganti Nama',false,true);
+ if(!name||name===oldName)return;
+ const done=btnStart(btn,'mengganti nama');if(!done)return;
+ try{
+  const j=await cmdRaw('file_rename',{path,data:name});
+  done(true,'Terganti');
+  activity('Nama diganti: '+path+' -> '+j.data.path);
+  toast('Nama diganti jadi '+name,'ok');
+  setTimeout(()=>fileList(null,curPath),350);
+ }catch(e){
+  done(false,'Gagal');
+  const msg=/tidak dikenal|unknown/i.test(e.message)
+   ?'Agen JarvisWrt di STB masih versi lama (rename butuh agen 2.9). Pasang agen 2.9 dari zip lengkap, lalu coba lagi.'
+   :e.message;
+  toast(msg,'err');activity('Gagal rename: '+msg);
+ }
+}
+async function fileDelete(btn,path,isDir){
+ const ok=await showModal('Hapus '+(isDir?'folder':'file')+' ini?',path+'\n\nHapus tidak bisa dibatalkan.','Ya, Hapus',true);
+ if(!ok)return;
+ await act(btn,'menghapus',async()=>{
+  try{await cmdRaw('file_delete',{path,confirm:'yes'});}
+  catch(e){
+   if(/not_empty|tidak kosong/i.test(e.message)){
+    const ok2=await showModal('Folder tidak kosong','Hapus folder ini beserta seluruh isinya?','Hapus Beserta Isi',true);
+    if(!ok2)throw new Error('Hapus dibatalkan.');
+    await cmdRaw('file_delete',{path,confirm:'yes-recursive'});
+   }else throw e;
+  }
+  activity('Terhapus: '+path);toast('Terhapus: '+path,'ok');
+  setTimeout(()=>fileList(null,curPath),350);
+ },'Terhapus');
+}
+/* Seret & letakkan upload + Enter di kotak path */
+(function(){
+ const drop=$('fdrop');
+ ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+ drop.addEventListener('drop',e=>fileUploadFiles(e.dataTransfer.files));
+ $('fpath').addEventListener('keydown',e=>{if(e.key==='Enter')fileList(null);});
+})();
+async function stopApp(btn){
+ const ok=await showModal('Berhenti & tutup aplikasi?','JarvisWrt PC di PC ini ditutup dan semua prosesnya dihentikan bersih. STB tidak dimatikan, saklar Remote di STB tidak berubah.','Ya, Berhenti & Tutup',true);
+ if(!ok)return;
+ const done=btnStart(btn,'menutup aplikasi');
+ try{await fetch('/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});}catch(e){}
+ document.querySelector('.app').style.transition='opacity .45s,transform .45s';
+ document.querySelector('.app').style.opacity='0';
+ document.querySelector('.app').style.transform='scale(.985)';
+ setTimeout(()=>{
+  $('stopped').classList.add('show');
+  if(window.jarvisCloseApp){try{window.jarvisCloseApp();}catch(e){}}
+ },480);
+}
+renderConn();
+requestAnimationFrame(()=>setTimeout(()=>autoDetect(null,false),60));
+</script></body></html>

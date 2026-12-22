@@ -11,3 +11,6 @@ dist/
 *.aab
 *.ipk
 __pycache__/
+build-jarviswrt/
+build-manual/
+*.exe

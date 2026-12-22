@@ -9,34 +9,39 @@ Build aplikasi Android profesional oleh **DzaWrt** — developer mandiri OpenWrt
 - Verifikasi isi APK secara otomatis di pipeline build
 - Otomasi build dan rilis yang rapi dan dapat diulang
 
+## Aplikasi
+
+- **JarvisWrt** (`jarviswrt/`) — remote OpenWrt untuk HP Android v3.9 dan PC Windows v4.0: status, perintah suara/tombol, terminal SSH, Web UI LuCI, File Manager, mode Lokal (LAN) dan Jauh (Tailscale). Ini aplikasi asli DzaWrt; detail di `jarviswrt/README.md`.
+- **Contoh universal** (`android/`) — aplikasi contoh/template pembuktian jalur build satu APK untuk semua arsitektur.
+
 ## Fitur
 
 - Satu APK untuk semua HP: dex universal, **tanpa split ABI**, tanpa library native khusus arsitektur — tidak ada APK arm64/arm32/x86 terpisah yang membingungkan.
 - Verifikasi otomatis: APK wajib berisi `classes*.dex`, dan build **gagal** bila ditemukan library native khusus (`lib/*/*.so`), sehingga klaim universal dapat dipertanggungjawabkan.
-- Hasil `DzaWrt-Universal.apk` beserta `SHA256SUMS.txt` diterbitkan ke Release baru bertag unik `android-<tanggal>-run<id>`.
+- Hasil build diterbitkan ke Release baru bertag unik: JarvisWrt `jarviswrt-<tanggal>-run<id>` (APK HP + exe PC + `SHA256SUMS.txt`), contoh universal `android-<tanggal>-run<id>`.
 - Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan di GitHub; builder tidak pernah menghapus atau menimpa hasil apa pun, penghapusan hanya manual oleh pemilik repo.
 
 ## Cara kerja
 
 1. JDK 17 dan Android SDK bawaan runner GitHub dipakai apa adanya, tanpa unduhan tambahan.
-2. APK dibangun manual dengan aapt2 + javac + d8 + zipalign + apksigner dari source di folder `android/`.
+2. APK dibangun manual dengan aapt2 + javac + d8 + zipalign + apksigner dari source aplikasi terpilih; aplikasi PC Windows di-cross-compile dengan Go.
 3. Isi APK diverifikasi sesuai aturan universal di atas.
 4. APK dan checksum diterbitkan ke Release.
 
 ## Cara pakai
 
-Buka tab **Actions** → **Build Android Universal** → **Run workflow** → unduh APK dari **Releases**, verifikasi SHA256, lalu pasang di HP Anda.
+Buka tab **Actions** → **Build Android Universal** → **Run workflow** → pilih aplikasi (`jarviswrt` atau `contoh-universal`) → unduh hasil dari **Releases**, verifikasi SHA256, lalu pasang.
 
 ## Syarat dan langkah pasang (pemula)
 
-Syarat: HP Android 7.0 ke atas (minSdk 24), ruang kosong secukupnya. APK ini aplikasi contoh/template, bukan aplikasi final.
+Syarat JarvisWrt: HP Android 8.0 ke atas (minSdk 26) atau PC Windows 64-bit, plus agen JarvisWrt di OpenWrt. Syarat contoh universal: HP Android 7.0 ke atas (minSdk 24).
 
 Langkah berurutan:
 
-1. Unduh `DzaWrt-Universal.apk` dan `SHA256SUMS.txt` dari Release, cocokkan SHA256-nya.
+1. Unduh file aplikasi pilihan Anda dan `SHA256SUMS.txt` dari Release, cocokkan SHA256-nya.
 2. Buka file APK di HP. Bila diminta, izinkan pasang aplikasi dari sumber ini (browser/file manager Anda).
 3. Tekan Pasang, lalu Buka.
-4. Bila memasang build baru ditolak karena tanda tangan berbeda, hapus aplikasi lama dulu, baru pasang yang baru. Ini karena APK contoh ditandatangani debug key yang dibuat baru tiap build.
+4. Bila memasang build baru ditolak karena tanda tangan berbeda, hapus aplikasi lama dulu, baru pasang yang baru. Ini terjadi bila build memakai debug key sekali pakai (GitHub Secrets keystore belum diisi pemilik repo).
 
 ## Mengganti aplikasi
 
@@ -44,8 +49,8 @@ Source aplikasi lain dapat menggantikan isi folder `android/` selama tetap tanpa
 
 ## Catatan penting
 
-- APK saat ini adalah build debug dan belum ditandatangani untuk distribusi Play Store.
-- Universal berarti arsitektur CPU, bukan jaminan semua versi Android. Versi Android minimum mengikuti `minSdk` di `android/app/build.gradle`.
+- APK belum ditandatangani untuk distribusi Play Store. Signing konsisten hanya bila pemilik repo mengisi GitHub Secrets keystore JarvisWrt; tanpa itu debug key sekali pakai dipakai dan catatan Release menyatakannya.
+- Universal berarti arsitektur CPU, bukan jaminan semua versi Android. Versi Android minimum mengikuti `minSdk` aplikasi terpilih.
 - Pasang APK hanya dari Release repositori ini dan selalu verifikasi checksum-nya.
 
 ## Dukungan
