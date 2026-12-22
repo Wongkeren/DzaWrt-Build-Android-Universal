@@ -104,6 +104,10 @@ fi
 rm -f dist/*.idsig
 cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
 {
+  echo "## Download"
+  echo
+  echo "[Download APK Android Universal di Release ini](https://github.com/Wongkeren/DzaWrt-Build-Android-Universal/releases/tag/latest-android)"
+  echo
   echo "## Hasil build"
   echo
   echo "- Satu APK dex universal DzaWrt 1.0 (versionCode 1), minSdk 24, targetSdk $TARGET_SDK."
