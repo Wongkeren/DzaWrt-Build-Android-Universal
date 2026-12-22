@@ -13,8 +13,8 @@ Build aplikasi Android profesional oleh **DzaWrt** — developer mandiri OpenWrt
 
 - Satu APK untuk semua HP: dex universal, **tanpa split ABI**, tanpa library native khusus arsitektur — tidak ada APK arm64/arm32/x86 terpisah yang membingungkan.
 - Verifikasi otomatis: APK wajib berisi `classes*.dex`, dan build **gagal** bila ditemukan library native khusus (`lib/*/*.so`), sehingga klaim universal dapat dipertanggungjawabkan.
-- Hasil `DzaWrt-Universal.apk` beserta `SHA256SUMS.txt` diterbitkan ke Release `latest-android`.
-- Rilis terbaru saja: build sukses berikutnya mengganti rilis sebelumnya.
+- Hasil `DzaWrt-Universal.apk` beserta `SHA256SUMS.txt` diterbitkan ke Release baru bertag unik `android-<tanggal>-run<id>`.
+- Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan di GitHub dan tidak dihapus.
 
 ## Cara kerja
 

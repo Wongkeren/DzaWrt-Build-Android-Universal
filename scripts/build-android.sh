@@ -106,7 +106,7 @@ cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
 {
   echo "## Download"
   echo
-  echo "[Download APK Android Universal di Release ini](https://github.com/Wongkeren/DzaWrt-Build-Android-Universal/releases/tag/latest-android)"
+  echo "[Download APK Android Universal di Release ini](https://github.com/Wongkeren/DzaWrt-Build-Android-Universal/releases/tag/android)"
   echo
   echo "## Hasil build"
   echo
@@ -117,7 +117,7 @@ cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
   echo "## Update / isi"
   echo
   echo "- Aplikasi contoh/template pembuktian jalur build Android universal DzaWrt, bukan aplikasi final."
-  echo "- Release ini menggantikan APK sebelumnya pada tag yang sama."
+  echo "- Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan di GitHub dan tidak dihapus."
   echo
   echo "## Syarat dan langkah pasang"
   echo

@@ -15,7 +15,7 @@ jobs:
       - name: Build satu APK universal
         run: bash scripts/build-android.sh
       - uses: actions/upload-artifact@v4
-        with: {name: android-universal-latest, path: dist/*, retention-days: 7}
-      - name: Release terbaru saja
+        with: {name: android-universal-latest, path: dist/*, retention-days: 90}
+      - name: Publish release (previous releases are kept)
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: bash scripts/publish-latest.sh latest-android 'Android Universal Terbaru' dist/notes.md android-universal- dist/DzaWrt-Universal.apk dist/SHA256SUMS.txt
+        run: bash scripts/publish-latest.sh android 'Android Universal' dist/notes.md android-universal- dist/DzaWrt-Universal.apk dist/SHA256SUMS.txt
