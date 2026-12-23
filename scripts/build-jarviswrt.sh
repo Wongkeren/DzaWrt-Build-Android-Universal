@@ -3,8 +3,7 @@
 # APK manual aapt2+javac+d8+zipalign+apksigner, tanpa Gradle/unduhan SDK.
 # Signing: bila env JARVISWRT_KEYSTORE_BASE64 terisi (GitHub Secrets),
 # keystore itu dipakai agar tanda tangan konsisten. Bila kosong, debug key
-# sekali pakai dibuat baru dan catatan Release menyatakan jujur tanda
-# tangannya berbeda dari build lokal.
+# sekali pakai dibuat baru.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -84,7 +83,6 @@ with zipfile.ZipFile(apk, "a", zipfile.ZIP_DEFLATED) as z:
 PY
 "$BT/zipalign" -f -p 4 "$OUT/with-dex.apk" "$OUT/aligned.apk"
 
-SIGNING="debug-sekali-pakai"
 if [ -n "${JARVISWRT_KEYSTORE_BASE64:-}" ]; then
   echo "== sign (keystore dari GitHub Secrets) =="
   printf '%s' "$JARVISWRT_KEYSTORE_BASE64" | base64 -d > "$OUT/release.keystore"
@@ -93,7 +91,6 @@ if [ -n "${JARVISWRT_KEYSTORE_BASE64:-}" ]; then
     --key-pass "pass:${JARVISWRT_KEY_PASSWORD:-${JARVISWRT_KEYSTORE_PASSWORD:-android}}" \
     --out dist/JarvisWrt-v3.9.apk "$OUT/aligned.apk"
   rm -f "$OUT/release.keystore"
-  SIGNING="keystore-secrets"
 else
   echo "== sign (debug key sekali pakai) =="
   keytool -genkeypair -v -keystore "$OUT/debug.keystore" \
@@ -129,47 +126,25 @@ go version
 ls -lh dist/JarvisWrt-PC-Setup.exe
 
 cd dist && sha256sum JarvisWrt-v3.9.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
-if [ "$SIGNING" = "keystore-secrets" ]; then
-  SIGN_NOTE="APK ditandatangani keystore dari GitHub Secrets pemilik repo, tanda tangan konsisten antar build."
-else
-  SIGN_NOTE="APK ditandatangani debug key sekali pakai yang dibuat baru pada build ini, jadi tanda tangannya BERBEDA dari APK JarvisWrt lokal sebelumnya. Bila memasang di atas aplikasi lama ditolak Android, hapus aplikasi lama dulu (pengaturan tersimpan ikut hilang), baru pasang yang baru."
-fi
 {
-  echo "## Download"
+  echo "# JarvisWrt HP v3.9 + PC v4.0"
   echo
-  echo "[Download JarvisWrt HP dan PC di Release ini](https://github.com/Wongkeren/DzaWrt-Build-Android-Universal/releases/tag/jarviswrt)"
+  echo "## What's new"
   echo
-  echo "## Hasil build"
+  echo "- JarvisWrt for Android v3.9 and JarvisWrt for Windows PC v4.0 in one release."
+  echo "- Remote OpenWrt control from phone and PC: status, voice and button commands, SSH terminal, LuCI Web UI, and File Manager."
+  echo "- Local mode on LAN and Remote mode over Tailscale, with automatic Local-first detection."
+  echo "- Reboot and poweroff actions with confirmation."
   echo
-  echo "- JarvisWrt HP v3.9 (versionCode 28), package id.dzawrt.jarviswrt, minSdk 26, satu APK universal tanpa split ABI dan tanpa library native khusus (.so), terverifikasi dari isi APK."
-  echo "- JarvisWrt PC Windows v4.0 (JarvisWrt-PC-Setup.exe, 64-bit)."
-  echo "- Tanggal build (UTC): $(date -u '+%Y-%m-%d %H:%M')"
+  echo "## Pembaruan"
   echo
-  echo "## Update / isi"
+  echo "- JarvisWrt Android v3.9 dan JarvisWrt PC Windows v4.0 dalam satu rilis."
+  echo "- Kontrol OpenWrt jarak jauh dari HP dan PC: status, perintah suara dan tombol, terminal SSH, Web UI LuCI, dan File Manager."
+  echo "- Mode Lokal di LAN dan mode Jauh lewat Tailscale, dengan deteksi otomatis Lokal lebih dulu."
+  echo "- Aksi reboot dan poweroff dengan konfirmasi."
   echo
-  echo "- Remote OpenWrt dari HP dan PC: status, perintah suara/tombol, terminal SSH, Web UI LuCI, File Manager, reboot/poweroff berkonfirmasi. Mode Lokal (LAN, tanpa Tailscale) dan Jauh (Tailscale), deteksi otomatis Lokal dulu."
-  echo "- Agen JarvisWrt di OpenWrt dipasang terpisah dari builder Package DzaWrt; saklar Remote bawaan OFF."
-  echo "- Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan; penghapusan hanya manual pemilik repo."
+  echo "## SHA256SUMS"
   echo
-  echo "## Syarat dan langkah pasang"
-  echo
-  echo "HP: Android 8.0 ke atas. PC: Windows 64-bit. OpenWrt dengan agen JarvisWrt terpasang."
-  echo
-  echo "1. Unduh JarvisWrt-v3.9.apk dan/atau JarvisWrt-PC-Setup.exe beserta SHA256SUMS.txt, cocokkan SHA256."
-  echo "2. HP: buka APK, izinkan pasang dari sumber ini bila diminta, tekan Pasang."
-  echo "3. PC: jalankan JarvisWrt-PC-Setup.exe, ikuti pemasangan sampai jendela aplikasi terbuka."
-  echo "4. Isi alamat Lokal/Jauh dan password SSH root di Pengaturan, lalu nyalakan saklar Remote di OpenWrt."
-  echo
-  echo "## Kelemahan / belum teruji"
-  echo
-  echo "- $SIGN_NOTE"
-  echo "- Build GitHub ini belum diuji di HP/PC nyata; yang teruji build dan isi paketnya."
-  echo "- Aplikasi PC belum ditandatangani code-signing Windows, jadi SmartScreen bisa memberi peringatan."
-  echo
-  echo "## SHA256"
-  echo
-  echo '```'
-  cat SHA256SUMS.txt
-  echo '```'
+  sed 's/^/    /' SHA256SUMS.txt
 } > notes.md
 echo "Selesai: dist/JarvisWrt-v3.9.apk + dist/JarvisWrt-PC-Setup.exe"

@@ -104,41 +104,23 @@ fi
 rm -f dist/*.idsig
 cd dist && sha256sum DzaWrt-Universal.apk > SHA256SUMS.txt
 {
-  echo "## Download"
+  echo "# DzaWrt Android Universal 1.0"
   echo
-  echo "[Download APK Android Universal di Release ini](https://github.com/Wongkeren/DzaWrt-Build-Android-Universal/releases/tag/android)"
+  echo "## What's new"
   echo
-  echo "## Hasil build"
+  echo "- One universal dex APK for Android, version 1.0 (versionCode 1), minSdk 24, targetSdk $TARGET_SDK."
+  echo "- Single APK with no ABI splits and no native libraries."
+  echo "- Sample application for the DzaWrt universal Android build path."
   echo
-  echo "- Satu APK dex universal DzaWrt 1.0 (versionCode 1), minSdk 24, targetSdk $TARGET_SDK."
-  echo "- File: \`DzaWrt-Universal.apk\` ($(du -h DzaWrt-Universal.apk | cut -f1)), tanpa split ABI dan tanpa library native khusus (.so), terverifikasi dari isi APK."
-  echo "- Tanggal build (UTC): $(date -u '+%Y-%m-%d %H:%M')"
+  echo "## Pembaruan"
   echo
-  echo "## Update / isi"
+  echo "- Satu APK dex universal untuk Android, versi 1.0 (versionCode 1), minSdk 24, targetSdk $TARGET_SDK."
+  echo "- Satu APK tanpa split ABI dan tanpa library native."
+  echo "- Aplikasi contoh untuk jalur build Android universal DzaWrt."
   echo
-  echo "- Aplikasi contoh/template pembuktian jalur build Android universal DzaWrt, bukan aplikasi final."
-  echo "- Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan di GitHub; builder tidak pernah menghapus atau menimpa hasil apa pun, penghapusan hanya manual oleh pemilik repo."
+  echo "## SHA256SUMS"
   echo
-  echo "## Syarat dan langkah pasang"
-  echo
-  echo "Syarat: HP Android 7.0 ke atas. APK ini aplikasi contoh/template, bukan aplikasi final."
-  echo
-  echo "1. Unduh DzaWrt-Universal.apk, cocokkan SHA256."
-  echo "2. Buka file APK, izinkan pasang dari sumber ini bila diminta."
-  echo "3. Tekan Pasang, lalu Buka."
-  echo "4. Build baru ditolak karena tanda tangan beda: hapus aplikasi lama dulu, baru pasang."
-  echo
-  echo "## Kelemahan / belum teruji"
-  echo
-  echo "- Ditandatangani debug key yang dibuat baru tiap build, jadi memasang build berikutnya di atas build lama bisa ditolak Android; hapus aplikasi lama dulu bila begitu."
-  echo "- Belum diuji di semua merek/model HP; klaim universal hanya soal arsitektur, bukan jaminan semua perangkat."
-  echo "- Isi aplikasi masih contoh sederhana."
-  echo
-  echo "## SHA256"
-  echo
-  echo '```'
-  cat SHA256SUMS.txt
-  echo '```'
+  sed 's/^/    /' SHA256SUMS.txt
 } > notes.md
 ls -lh DzaWrt-Universal.apk
 echo "Selesai: dist/DzaWrt-Universal.apk"

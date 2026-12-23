@@ -15,16 +15,7 @@ n=2
 while gh release view "$TAG" >/dev/null 2>&1; do
   TAG="$BASE-$suffix-$n"; n=$((n + 1))
 done
-tmp="$(mktemp)"
-trap 'rm -f "$tmp"' EXIT
-# Link download di catatan diarahkan ke Release unik ini.
-sed -e "s|releases/tag/latest-$BASE)|releases/tag/$TAG)|g" \
-    -e "s|releases/tag/$BASE)|releases/tag/$TAG)|g" \
-    -e "s|releases/tag/latest-$BASE$|releases/tag/$TAG|" \
-    -e "s|releases/tag/$BASE$|releases/tag/$TAG|" \
-    -e "s|releases/tag/latest)|releases/tag/$TAG)|g" \
-    "$NOTES" > "$tmp"
 gh release create "$TAG" "$@" --title "$TITLE ($stamp WIB)" \
-  --notes-file "$tmp" --latest=false
+  --notes-file "$NOTES" --latest=false
 echo "Release baru terbit: $TAG"
 echo "Release lama tetap tersimpan, tidak dihapus."
