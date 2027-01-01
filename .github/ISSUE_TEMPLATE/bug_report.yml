@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a problem with JarvisWrt
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please fill in every field — reports without
+        device, version and log details usually cannot be reproduced.
+        **Never paste passwords, tokens, signing keys, or real VPN/proxy
+        accounts into an issue.**
+  - type: input
+    id: device
+    attributes:
+      label: Phone / PC model & OS
+      placeholder: "e.g. OPPO Reno5 5G, Android 13"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: JarvisWrt version
+      placeholder: "e.g. v4.4 (shown on the main screen)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step, starting from a known state?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead? Test from a client device too, not only inside the router.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / screenshot
+      description: Relevant log lines or a screenshot. Remove passwords, tokens and real proxy accounts first.
