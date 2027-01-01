@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/** Tailscale tertanam v4.2: daemon tailscaled resmi (userspace
+/** Tailscale tertanam v4.3: daemon tailscaled resmi (userspace
  *  networking, setara tsnet) dibundel sebagai libtailscale.so
  *  (PIE arm64, daemon+CLI satu binary) dan dijalankan sebagai
  *  proses anak aplikasi. Tunnel HANYA untuk JarvisWrt lewat
@@ -82,8 +82,16 @@ public final class TsEmbedded {
                 synchronized (LOCK) { startDaemon(appContext); }
                 long until = System.currentTimeMillis() + 15000;
                 TsLogic.Status st = null;
+                int restarts = 0;
                 while (System.currentTimeMillis() < until) {
-                    if (daemon != null && !daemon.isAlive()) return;
+                    if (daemon != null && !daemon.isAlive()) {
+                        if (!TsLogic.shouldRestart(++restarts,
+                                System.currentTimeMillis(), until))
+                            return;
+                        daemon = null;
+                        synchronized (LOCK) { startDaemon(appContext); }
+                        continue;
+                    }
                     st = status(appContext);
                     if (st != null && !st.backendState.isEmpty()) break;
                     Thread.sleep(300);
@@ -106,6 +114,10 @@ public final class TsEmbedded {
         if (!r.ok) throw new java.net.ConnectException(r.message);
     }
     private static final Object LOCK = new Object();
+
+    private static final class DaemonDied extends IOException {
+        DaemonDied(String log) { super(log); }
+    }
 
     public static final class Result {
         public boolean ok;
@@ -156,7 +168,8 @@ public final class TsEmbedded {
                 return r;
             }
             long deadline = System.currentTimeMillis() + timeoutMs;
-            try {
+            int attempt = 0;
+            while (true) try {
                 progress(listener, "Menyalakan Tailscale tertanam…");
                 startDaemon(ctx);
                 // Tunggu socket CLI menjawab, gagal-cepat bila
@@ -166,8 +179,7 @@ public final class TsEmbedded {
                         System.currentTimeMillis() + 15000);
                 while (System.currentTimeMillis() < socketUntil) {
                     if (daemon != null && !daemon.isAlive())
-                        throw new IOException("daemon berhenti. "
-                                + logTail(ctx));
+                        throw new DaemonDied(logTail(ctx));
                     st = status(ctx);
                     if (st != null && !st.backendState.isEmpty()) break;
                     Thread.sleep(300);
@@ -182,8 +194,7 @@ public final class TsEmbedded {
                     runUpStreaming(ctx, prefs, listener);
                     while (System.currentTimeMillis() < deadline) {
                         if (daemon != null && !daemon.isAlive())
-                            throw new IOException("daemon berhenti. "
-                                    + logTail(ctx));
+                            throw new DaemonDied(logTail(ctx));
                         st = status(ctx);
                         if (st != null && st.running()) break;
                         String url = !streamedLoginUrl.isEmpty()
@@ -203,6 +214,25 @@ public final class TsEmbedded {
                             ? streamedLoginUrl : r.status.authUrl;
                 r.message = TsLogic.friendly(r.status);
                 return r;
+            } catch (DaemonDied e) {
+                // v4.3: crash sesudah login tidak mematikan
+                // koneksi; restart maks 3x, identitas tersimpan.
+                attempt++;
+                daemon = null;
+                upProcess = null;
+                if (!TsLogic.shouldRestart(attempt,
+                        System.currentTimeMillis(), deadline)) {
+                    r.message = "Tailscale tertanam gagal: daemon "
+                            + "berhenti " + attempt
+                            + "x. " + e.getMessage();
+                    return r;
+                }
+                progress(listener, "Daemon berhenti, restart "
+                        + "otomatis ke-" + attempt + "…");
+                try { Thread.sleep(1000L * attempt); }
+                catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
             } catch (Exception e) {
                 r.message = "Tailscale tertanam gagal: "
                         + (e.getMessage() == null
@@ -213,24 +243,43 @@ public final class TsEmbedded {
         }
     }
 
-    /** Ekor log daemon untuk pesan gagal-cepat (tanpa rahasia:
+    /** Log daemon dari baris panic: utuh (tanpa rahasia:
      *  log daemon tidak memuat auth key/kunci agen). */
     private static String logTail(Context ctx) {
         try {
             File log = new File(stateDir(ctx), "tailscaled.log");
             if (!log.isFile() || log.length() == 0) return "";
-            long skip = Math.max(0, log.length() - 600);
+            long skip = Math.max(0, log.length() - 65536);
             byte[] buf = new byte[(int) (log.length() - skip)];
             try (FileInputStream in = new FileInputStream(log)) {
                 long skipped = in.skip(skip);
                 int n = in.read(buf);
                 if (n <= 0) return "";
-                String tail = new String(buf, 0, n,
-                        StandardCharsets.UTF_8).trim();
+                String tail = TsLogic.panicLog(new String(buf, 0, n,
+                        StandardCharsets.UTF_8));
                 return tail.isEmpty() ? "" : "Log: " + tail;
             }
         } catch (IOException e) {
             return "";
+        }
+    }
+
+    /** v4.3: log khusus Tailscale kecil untuk kartu Pengaturan. */
+    public static String smallLog(Context ctx) {
+        try {
+            File log = new File(stateDir(ctx), "tailscaled.log");
+            if (!log.isFile() || log.length() == 0)
+                return TsLogic.smallLog("");
+            long skip = Math.max(0, log.length() - 65536);
+            byte[] buf = new byte[(int) (log.length() - skip)];
+            try (FileInputStream in = new FileInputStream(log)) {
+                in.skip(skip);
+                int n = in.read(buf);
+                return TsLogic.smallLog(n <= 0 ? ""
+                        : new String(buf, 0, n, StandardCharsets.UTF_8));
+            }
+        } catch (IOException e) {
+            return TsLogic.smallLog("");
         }
     }
 
@@ -243,8 +292,8 @@ public final class TsEmbedded {
         cmd.add("--statedir=" + dir.getAbsolutePath());
         cmd.add("--socket=" + socketFile(ctx).getAbsolutePath());
         cmd.add("--socks5-server=127.0.0.1:" + TsLogic.SOCKS_PORT);
-        cmd.add("--outbound-http-proxy-listen=127.0.0.1:"
-                + TsLogic.SOCKS_PORT);
+        // v4.3: outbound HTTP proxy duplikat di port sama
+        // dihapus; aplikasi hanya memakai SOCKS5.
         cmd.add("--port=0");
         cmd.add("--no-logs-no-support");
         ProcessBuilder pb = new ProcessBuilder(cmd);

@@ -1865,6 +1865,28 @@ public class TestMain {
                     "https://login.tailscale.com/a/mid2",
                     TsLogic.loginUrlFromLine(
                             "visit https://login.tailscale.com/a/mid2 to continue"));
+            // v4.3 log panic utuh + restart maks 3x
+            String panic = TsLogic.panicLog("awal\npanic: deadlock\n"
+                    + "goroutine 1 [running]:\nframe\n");
+            check("ts v4.3 log mulai dari panic utuh",
+                    panic.startsWith("panic: deadlock")
+                    && panic.contains("goroutine 1"));
+            check("ts v4.3 log tanpa panic ekor biasa",
+                    TsLogic.panicLog("baris biasa").equals("baris biasa")
+                    && TsLogic.panicLog(null).isEmpty());
+            check("ts v4.3 restart maks 3x sebelum deadline",
+                    TsLogic.shouldRestart(1, 100, 1000)
+                    && TsLogic.shouldRestart(2, 100, 1000)
+                    && !TsLogic.shouldRestart(3, 100, 1000)
+                    && !TsLogic.shouldRestart(1, 1000, 1000));
+            String small = TsLogic.smallLog(
+                    "a\nb\nc\nd\ne\nf\ng\nh\npanic: deadlock\nframe");
+            check("ts v4.3 log khusus kecil + panic ikut",
+                    small.contains("panic: deadlock")
+                    && small.split("\n").length <= 7
+                    && small.length() <= 700);
+            check("ts v4.3 log kecil kosong jujur",
+                    TsLogic.smallLog("").contains("kosong"));
             check("ts tertanam pesan jujur login sekali",
                     TsLogic.friendly(need).contains("login sekali"));
 

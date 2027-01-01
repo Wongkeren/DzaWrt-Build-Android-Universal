@@ -65,6 +65,45 @@ public final class TsLogic {
         return extractLoginUrl(line == null ? "" : line.trim());
     }
 
+    /** v4.3: ambil log dari baris panic: pertama (bukan ekor
+     *  600 byte yang memotong penyebabnya), maks 4000 karakter.
+     *  Tanpa panic, kembalikan ekor log biasa. */
+    public static String panicLog(String log) {
+        if (log == null || log.trim().isEmpty()) return "";
+        int i = log.indexOf("panic:");
+        String s = i >= 0 ? log.substring(i)
+                : log.substring(Math.max(0, log.length() - 600));
+        s = s.trim();
+        return s.length() > 4000 ? s.substring(0, 4000) : s;
+    }
+
+    /** v4.3: daemon mati boleh direstart otomatis maks 3x
+     *  selama deadline belum lewat; identitas tersimpan jadi
+     *  restart tidak login ulang. */
+    public static boolean shouldRestart(int attempt, long nowMs,
+                                        long deadlineMs) {
+        return attempt < 3 && nowMs < deadlineMs;
+    }
+
+    /** v4.3: log khusus Tailscale kecil saja untuk layar:
+     *  maks 6 baris terakhir / 700 karakter; baris panic:
+     *  selalu ikut bila ada. Log utuh tetap di file daemon. */
+    public static String smallLog(String log) {
+        if (log == null || log.trim().isEmpty())
+            return "(log Tailscale kosong)";
+        String[] lines = log.trim().split("\n");
+        java.util.List<String> keep = new java.util.ArrayList<>();
+        for (String l : lines)
+            if (l.trim().startsWith("panic:")) keep.add(l.trim());
+        for (int i = Math.max(0, lines.length - 6);
+                i < lines.length; i++) {
+            String l = lines[i].trim();
+            if (!l.isEmpty() && !keep.contains(l)) keep.add(l);
+        }
+        String s = String.join("\n", keep);
+        return s.length() > 700 ? s.substring(s.length() - 700) : s;
+    }
+
     /** Pesan status jujur Bahasa Indonesia. */
     public static String friendly(Status s) {
         if (s == null) return "Tailscale tertanam belum jalan.";

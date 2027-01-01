@@ -39,7 +39,7 @@ public class SettingsActivity extends Activity {
     private EditText pinCurrent, pinNew, pinConfirm;
     private CheckBox tsEmbeddedCheck;
     private EditText tsAuthKey;
-    private TextView tsStatus;
+    private TextView tsStatus, tsLog;
     private CheckBox webHttps;
     private TextView testResult, keyStatus, pinStatus;
     private Button saveKeyButton, pinSetButton, pinOffButton, showKeyButton;
@@ -68,7 +68,7 @@ public class SettingsActivity extends Activity {
         buildUi();
         loadValues();
         initVoiceTts();
-        // v4.2: daemon langsung aktif saat Pengaturan dibuka
+        // v4.3: daemon langsung aktif saat Pengaturan dibuka
         // bila Tailscale tertanam dipilih.
         if (tsEmbeddedCheck.isChecked()) {
             TsEmbedded.autoStart();
@@ -259,7 +259,7 @@ public class SettingsActivity extends Activity {
         save.setLayoutParams(slp);
         root.addView(save);
 
-        TextView version = Ui.text(this, "JarvisWrt v4.2", 12, Ui.MUTED, false);
+        TextView version = Ui.text(this, "JarvisWrt v4.3", 12, Ui.MUTED, false);
         version.setGravity(Gravity.CENTER);
         version.setPadding(0, Ui.dp(this, 12), 0, 0);
         root.addView(version);
@@ -273,7 +273,7 @@ public class SettingsActivity extends Activity {
         setContentView(outer);
     }
 
-    // ---------------- Tailscale tertanam v4.2 ----------------
+    // ---------------- Tailscale tertanam v4.3 ----------------
     private LinearLayout buildTsCard() {
         LinearLayout card = Ui.card(this);
         card.addView(Ui.text(this, "🌍 Tailscale tertanam", 17, Ui.TEXT, true));
@@ -310,10 +310,19 @@ public class SettingsActivity extends Activity {
         tsStatus = Ui.text(this, "", 13, Ui.MUTED, false);
         tsStatus.setPadding(0, Ui.dp(this, 8), 0, 0);
         card.addView(tsStatus);
+        // v4.3: log khusus Tailscale kecil saja
+        TextView tsLogTitle = Ui.text(this, "Log Tailscale", 12,
+                Ui.MUTED, true);
+        tsLogTitle.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 2));
+        card.addView(tsLogTitle);
+        tsLog = Ui.text(this, TsEmbedded.smallLog(this), 11,
+                Ui.MUTED, false);
+        tsLog.setTypeface(android.graphics.Typeface.MONOSPACE);
+        card.addView(tsLog);
         return card;
     }
 
-    /** v4.2: URL login dibuka di browser begitu muncul
+    /** v4.3: URL login dibuka di browser begitu muncul
      *  (streaming), tanpa menunggu proses konek selesai. */
     private TsEmbedded.LoginListener tsLoginListener(TextView status) {
         return new TsEmbedded.LoginListener() {
@@ -348,6 +357,8 @@ public class SettingsActivity extends Activity {
             ui.post(() -> {
                 Ui.stopBusy(button, r.ok ? "Terhubung" : "Belum terhubung");
                 tsStatus.setText(r.message);
+                if (tsLog != null)
+                    tsLog.setText(TsEmbedded.smallLog(this));
                 tsStatus.setTextColor(r.ok ? 0xFF86EFAC : 0xFFFCA5A5);
             });
         });
