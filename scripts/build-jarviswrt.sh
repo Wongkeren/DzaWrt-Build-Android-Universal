@@ -89,7 +89,7 @@ if [ -n "${JARVISWRT_KEYSTORE_BASE64:-}" ]; then
   "$BT/apksigner" sign --ks "$OUT/release.keystore" \
     --ks-pass "pass:${JARVISWRT_KEYSTORE_PASSWORD:-android}" \
     --key-pass "pass:${JARVISWRT_KEY_PASSWORD:-${JARVISWRT_KEYSTORE_PASSWORD:-android}}" \
-    --out dist/JarvisWrt-v3.9.apk "$OUT/aligned.apk"
+    --out dist/JarvisWrt-v4.0.apk "$OUT/aligned.apk"
   rm -f "$OUT/release.keystore"
 else
   echo "== sign (debug key sekali pakai) =="
@@ -98,16 +98,16 @@ else
     -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=Android Debug,O=DzaWrt,C=ID" >/dev/null 2>&1
   "$BT/apksigner" sign --ks "$OUT/debug.keystore" --ks-pass pass:android \
-    --key-pass pass:android --out dist/JarvisWrt-v3.9.apk "$OUT/aligned.apk"
+    --key-pass pass:android --out dist/JarvisWrt-v4.0.apk "$OUT/aligned.apk"
 fi
 
 echo "== verifikasi APK =="
-"$BT/apksigner" verify --verbose dist/JarvisWrt-v3.9.apk
-"$BT/aapt2" dump badging dist/JarvisWrt-v3.9.apk > "$OUT/badging.txt"
+"$BT/apksigner" verify --verbose dist/JarvisWrt-v4.0.apk
+"$BT/aapt2" dump badging dist/JarvisWrt-v4.0.apk > "$OUT/badging.txt"
 head -5 "$OUT/badging.txt"
 python3 - <<'PY' | tee dist/isi-apk.txt
 import zipfile
-with zipfile.ZipFile("dist/JarvisWrt-v3.9.apk") as z:
+with zipfile.ZipFile("dist/JarvisWrt-v4.0.apk") as z:
     for n in z.namelist():
         print(n)
 PY
@@ -125,20 +125,20 @@ go version
   -o "$ROOT/dist/JarvisWrt-PC-Setup.exe" .)
 ls -lh dist/JarvisWrt-PC-Setup.exe
 
-cd dist && sha256sum JarvisWrt-v3.9.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
+cd dist && sha256sum JarvisWrt-v4.0.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
 {
-  echo "# JarvisWrt HP v3.9 + PC v4.0"
+  echo "# JarvisWrt HP v4.0 + PC v4.0"
   echo
   echo "## What's new"
   echo
-  echo "- JarvisWrt for Android v3.9 and JarvisWrt for Windows PC v4.0 in one release."
+  echo "- JarvisWrt for Android v4.0 and JarvisWrt for Windows PC v4.0 in one release."
   echo "- Remote OpenWrt control from phone and PC: status, voice and button commands, SSH terminal, LuCI Web UI, and File Manager."
   echo "- Local mode on LAN and Remote mode over Tailscale, with automatic Local-first detection."
   echo "- Reboot and poweroff actions with confirmation."
   echo
   echo "## Pembaruan"
   echo
-  echo "- JarvisWrt Android v3.9 dan JarvisWrt PC Windows v4.0 dalam satu rilis."
+  echo "- JarvisWrt Android v4.0 dan JarvisWrt PC Windows v4.0 dalam satu rilis."
   echo "- Kontrol OpenWrt jarak jauh dari HP dan PC: status, perintah suara dan tombol, terminal SSH, Web UI LuCI, dan File Manager."
   echo "- Mode Lokal di LAN dan mode Jauh lewat Tailscale, dengan deteksi otomatis Lokal lebih dulu."
   echo "- Aksi reboot dan poweroff dengan konfirmasi."
@@ -147,4 +147,4 @@ cd dist && sha256sum JarvisWrt-v3.9.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
   echo
   sed 's/^/    /' SHA256SUMS.txt
 } > notes.md
-echo "Selesai: dist/JarvisWrt-v3.9.apk + dist/JarvisWrt-PC-Setup.exe"
+echo "Selesai: dist/JarvisWrt-v4.0.apk + dist/JarvisWrt-PC-Setup.exe"

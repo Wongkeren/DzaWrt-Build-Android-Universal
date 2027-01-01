@@ -166,7 +166,7 @@ public class SettingsActivity extends Activity {
                     .setNegativeButton("Batal", null)
                     .show();
         });
-        saveKeyButton = Ui.smallIconButton(this, Icons.SAVE, "Simpan Key", Ui.GREEN);
+        saveKeyButton = Ui.smallIconButton(this, Icons.SAVE, "Simpan IP + Key", Ui.GREEN);
         saveKeyButton.setSingleLine(true);
         saveKeyButton.setOnClickListener(v -> saveKeyOnly());
         LinearLayout.LayoutParams kb1 = new LinearLayout.LayoutParams(
@@ -247,7 +247,7 @@ public class SettingsActivity extends Activity {
         save.setLayoutParams(slp);
         root.addView(save);
 
-        TextView version = Ui.text(this, "JarvisWrt v3.9", 12, Ui.MUTED, false);
+        TextView version = Ui.text(this, "JarvisWrt v4.0", 12, Ui.MUTED, false);
         version.setGravity(Gravity.CENTER);
         version.setPadding(0, Ui.dp(this, 12), 0, 0);
         root.addView(version);
@@ -635,6 +635,22 @@ public class SettingsActivity extends Activity {
     }
 
     private void saveKeyOnly() {
+        // Satu tombol menyimpan IP + key sekaligus (v4.0):
+        // tidak perlu simpan global lagi sesudahnya.
+        String[] addresses = validatedFormAddresses(false);
+        if (addresses == null) return;
+        int port = parsePort(sshPort, -1);
+        int wPort = parsePort(webPort, -1);
+        if (port < 0 || wPort < 0) {
+            Toast.makeText(this, "Port tidak valid.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        final String fLocal = addresses[0];
+        final String fRemote = addresses[1];
+        final String fMode = prefs.connectionMode();
+        final String fUser = sshUser.getText().toString().trim();
+        final String fPw = sshPassword.getText().toString();
+        final boolean fHttps = webHttps.isChecked();
         String formKey = agentKey.getText().toString();
         String err = KeySaveLogic.validate(formKey);
         if (err != null) {
@@ -645,6 +661,7 @@ public class SettingsActivity extends Activity {
         }
         Ui.startBusy(saveKeyButton, "Menyimpan…");
         exec.execute(() -> {
+            prefs.save(fLocal, fRemote, fMode, port, fUser, fPw, wPort, fHttps);
             String saveErr = prefs.saveAgentKey(formKey);
             ui.post(() -> {
                 if (saveErr != null) {
@@ -685,18 +702,18 @@ public class SettingsActivity extends Activity {
         final String fUser = sshUser.getText().toString().trim();
         final String fPw = sshPassword.getText().toString();
         final boolean fHttps = webHttps.isChecked();
+        final String formKey = agentKey.getText().toString();
         exec.execute(() -> {
             prefs.save(fLocal, fRemote, fMode, port, fUser, fPw, wPort, fHttps);
+            // Simpan global sekalian menyimpan key (v4.0), tidak 2x.
+            if (keyDirty && KeySaveLogic.validate(formKey) == null)
+                prefs.saveAgentKey(formKey);
             ui.post(() -> {
                 Ui.stopBusy(save, "Tersimpan");
                 localAddress.setText(prefs.localAddress());
                 remoteAddress.setText(prefs.remoteAddress());
-                if (keyDirty) {
-                    keyStatus.setText("Key belum tersimpan. Tekan Simpan Key.");
-                    keyStatus.setTextColor(0xFFFBBF24);
-                    agentKey.requestFocus();
-                    return;
-                }
+                keyStatus.setText("IP + Key tersimpan \u2713");
+                keyStatus.setTextColor(0xFF86EFAC);
                 Toast.makeText(this, "Tersimpan.", Toast.LENGTH_SHORT).show();
                 ui.postDelayed(this::finish, 350);
             });

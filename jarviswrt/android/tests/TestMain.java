@@ -506,12 +506,12 @@ public class TestMain {
                     TerminalFont.colsEstimate(360f, 9.5f));
 
             // 30. timeout fast respon: tidak kepanjangan
-            eq("connect timeout 6 dtk", 6000, AgentClient.connectTimeoutMs());
-            eq("read timeout status 10 dtk", 10000,
+            eq("connect timeout 15 dtk", 15000, AgentClient.connectTimeoutMs());
+            eq("read timeout status 20 dtk", 20000,
                     AgentClient.readTimeoutMs("status"));
-            eq("read timeout restart_nikki 20 dtk", 20000,
+            eq("read timeout restart_nikki 30 dtk", 30000,
                     AgentClient.readTimeoutMs("restart_nikki"));
-            eq("read timeout webui_on 20 dtk", 20000,
+            eq("read timeout webui_on 30 dtk", 30000,
                     AgentClient.readTimeoutMs("webui_on"));
 
             // 31. layanan v2.1: parse services + tinyfm dari status
@@ -599,7 +599,7 @@ public class TestMain {
             eq("not_installed errorKind", "not_installed", o.errorKind);
             check("not_installed pesan jujur tidak terpasang",
                     o.friendly.contains("tidak terpasang"));
-            eq("read timeout perintah layanan 20 dtk", 20000,
+            eq("read timeout perintah layanan 30 dtk", 30000,
                     AgentClient.readTimeoutMs("svc_openclash_restart"));
             check("sukses layanan terformat",
                     Format.successText("svc_tomato_enable", null).contains("Enable Tomato Tunnel"));
@@ -1036,11 +1036,11 @@ public class TestMain {
                     Protocol.buildRequestJson(StubLogic.KEY, "status", null));
 
             // Timeout wajar per chunk / ganti mode.
-            eq("read timeout mode_termfile 20 dtk", 20000,
+            eq("read timeout mode_termfile 30 dtk", 30000,
                     AgentClient.readTimeoutMs("mode_termfile"));
-            eq("read timeout file_download chunk 20 dtk", 20000,
+            eq("read timeout file_download chunk 30 dtk", 30000,
                     AgentClient.readTimeoutMs("file_download"));
-            eq("read timeout file_upload chunk 20 dtk", 20000,
+            eq("read timeout file_upload chunk 30 dtk", 30000,
                     AgentClient.readTimeoutMs("file_upload"));
             eq("read timeout file_list 15 dtk", 15000,
                     AgentClient.readTimeoutMs("file_list"));

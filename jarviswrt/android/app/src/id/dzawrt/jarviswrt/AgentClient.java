@@ -68,7 +68,7 @@ public final class AgentClient {
     // Fast respon: lewat Tailscale koneksi sehat jauh di bawah ini;
     // batas hanya menentukan berapa lama spinner jujur menunggu STB
     // yang benar-benar tidak menjawab sebelum gagal dengan pesan.
-    public static int connectTimeoutMs() { return 6000; }
+    public static int connectTimeoutMs() { return 15000; }
 
     public static int readTimeoutMs(String cmd) {
         // Restart Nikki / menyalakan Web UI / ganti mode bisa agak
@@ -82,11 +82,11 @@ public final class AgentClient {
                 || Protocol.CMD_MODE_TERMFILE.equals(cmd)
                 || Protocol.CMD_FILE_DOWNLOAD.equals(cmd)
                 || Protocol.CMD_FILE_UPLOAD.equals(cmd)
-                || Services.isServiceCmd(cmd)) return 20000;
+                || Services.isServiceCmd(cmd)) return 30000;
         if (Protocol.CMD_FILE_LIST.equals(cmd)
                 || Protocol.CMD_FILE_MKDIR.equals(cmd)
                 || Protocol.CMD_FILE_DELETE.equals(cmd)) return 15000;
-        return 10000;
+        return 20000;
     }
 
     /** Transport SSH exec; bawaan JSch sungguhan (SshExecTransport).
@@ -133,6 +133,12 @@ public final class AgentClient {
                                int connectMs, int readMs) {
         Outcome o = sendOnce(cfg, key, cmd, confirmToken, path, offset, data,
                 connectMs, readMs);
+        // Jalur Tailscale relay (DERP) dari luar kota: koneksi
+        // pertama bisa timeout saat jalur dibangun, padahal LuCI
+        // di browser bisa. Coba sekali lagi sebelum menyerah.
+        if ("timeout".equals(o.errorKind))
+            o = sendOnce(cfg, key, cmd, confirmToken, path, offset, data,
+                    connectMs, readMs);
         if (!"auth".equals(o.errorKind)) return o;
         // Kunci salah hampir selalu berarti STB habis flash ulang dan
         // membuat kunci acak baru. Password SSH root yang benar sudah

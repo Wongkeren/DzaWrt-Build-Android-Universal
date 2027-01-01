@@ -147,6 +147,12 @@ public class MainActivity extends Activity {
     }
 
     // ---------------- UI ----------------
+    private String appVersion() {
+        try { return getPackageManager()
+                .getPackageInfo(getPackageName(), 0).versionName; }
+        catch (Exception e) { return ""; }
+    }
+
     private void buildUi() {
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(Ui.BG);
@@ -170,7 +176,7 @@ public class MainActivity extends Activity {
                 android.util.TypedValue.COMPLEX_UNIT_SP);
         titles.addView(title);
         android.widget.TextView subtitle =
-                Ui.text(this, "Remote OpenWrt", 13, 0xFFBFDBFE, true);
+                Ui.text(this, "Remote OpenWrt \u2022 v" + appVersion(), 13, 0xFFBFDBFE, true);
         subtitle.setSingleLine(true);
         subtitle.setAutoSizeTextTypeUniformWithConfiguration(11, 13, 1,
                 android.util.TypedValue.COMPLEX_UNIT_SP);

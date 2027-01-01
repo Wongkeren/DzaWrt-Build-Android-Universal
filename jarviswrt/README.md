@@ -7,8 +7,8 @@ atau Jauh (Tailscale), deteksi otomatis mengutamakan Lokal.
 
 ## Isi folder
 
-- `android/` — JarvisWrt HP v3.9, package `id.dzawrt.jarviswrt`,
-  versionCode 28, minSdk 26. Satu APK universal tanpa split ABI dan
+- `android/` — JarvisWrt HP v4.0, package `id.dzawrt.jarviswrt`,
+  versionCode 30, minSdk 26. Satu APK universal tanpa split ABI dan
   tanpa library native khusus. Library SSH JSch 2.28.9
   (`com.github.mwiede:jsch`, lisensi Revised BSD) di `android/app/lib-jars/`.
 - `pc/` — JarvisWrt PC Windows v4.0 (Go, WebView2), jendela aplikasi
@@ -28,7 +28,7 @@ atau Jauh (Tailscale), deteksi otomatis mengutamakan Lokal.
 ## Build
 
 Di GitHub: tab **Actions** → **Build Android Universal** →
-**Run workflow** → aplikasi `jarviswrt`. Hasil `JarvisWrt-v3.9.apk` dan
+**Run workflow** → aplikasi `jarviswrt`. Hasil `JarvisWrt-v4.0.apk` dan
 `JarvisWrt-PC-Setup.exe` beserta `SHA256SUMS.txt` terbit di Release baru
 bertag unik; Release lama tidak dihapus builder.
 
