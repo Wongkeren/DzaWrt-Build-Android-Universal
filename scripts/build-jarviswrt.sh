@@ -56,6 +56,11 @@ echo "== Tailscale tertanam (tailscaled userspace, PIE arm64) =="
 TS_VER="v1.106.6"
 TS_LIB="$APP/app/jniLibs/arm64-v8a/libtailscale.so"
 mkdir -p "$(dirname "$TS_LIB")"
+# v4.4: paksa rebuild bila binary lama belum memuat guard nil
+# netmap (penanda di samping lib).
+if [ -s "$TS_LIB" ] && [ ! -f "$TS_LIB.nilguard" ]; then
+  rm -f "$TS_LIB"
+fi
 if [ ! -s "$TS_LIB" ]; then
   command -v go >/dev/null || { echo "Go tidak ditemukan untuk tailscaled tertanam"; exit 1; }
   TS_SRC="$ROOT/.cache-tailscale-src"
@@ -64,10 +69,48 @@ if [ ! -s "$TS_LIB" ]; then
     git clone --depth 1 --branch "$TS_VER" \
       https://github.com/tailscale/tailscale.git "$TS_SRC"
   fi
+  # v4.4 akar loop login: ipnlocal setControlClientStatusLocked
+  # dereference curNetMap nil (local.go:2089) saat status login
+  # pertama (Persist/WantRunning) datang sebelum netmap —
+  # daemon panic nil pointer sesudah node terdaftar, restart
+  # kembali NeedsLogin, login berulang. Guard nil di sumber.
+  python3 - "$TS_SRC/ipn/ipnlocal/local.go" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+old = """	if prefsChanged {
+		// Prefs will be written out if stale; this is not safe unless locked or cloned.
+		if err := b.pm.SetPrefs(prefs.View(), ipn.NetworkProfile{
+			MagicDNSName: curNetMap.MagicDNSSuffix(),
+			DomainName:   curNetMap.DomainName(),
+			DisplayName:  curNetMap.TailnetDisplayName(),
+		}); err != nil {"""
+new = """	if prefsChanged {
+		// Prefs will be written out if stale; this is not safe unless locked or cloned.
+		// DzaWrt v4.4: curNetMap can be nil on the first login
+		// status (before any netmap); guard against nil panic.
+		var np ipn.NetworkProfile
+		if curNetMap != nil {
+			np = ipn.NetworkProfile{
+				MagicDNSName: curNetMap.MagicDNSSuffix(),
+				DomainName:   curNetMap.DomainName(),
+				DisplayName:  curNetMap.TailnetDisplayName(),
+			}
+		}
+		if err := b.pm.SetPrefs(prefs.View(), np); err != nil {"""
+if old in s:
+    open(p, "w").write(s.replace(old, new, 1))
+    print("guard nil netmap diterapkan")
+elif "DzaWrt v4.4" in s:
+    print("guard nil netmap sudah ada")
+else:
+    sys.exit("pola local.go tidak ditemukan; guard gagal")
+PY
   (cd "$TS_SRC" && GOOS=android GOARCH=arm64 CGO_ENABLED=0 \
     go build -buildmode=pie \
     -tags 'ts_include_cli ts_omit_ssh ts_omit_systray ts_omit_drive ts_omit_webclient ts_omit_acme ts_omit_appconnectors ts_omit_captiveportal ts_omit_bird ts_omit_oauthkey' \
     -trimpath -ldflags '-s -w' -o "$TS_LIB" ./cmd/tailscaled)
+  touch "$TS_LIB.nilguard"
 fi
 ls -lh "$TS_LIB"
 
@@ -111,7 +154,7 @@ if [ -n "${JARVISWRT_KEYSTORE_BASE64:-}" ]; then
   "$BT/apksigner" sign --ks "$OUT/release.keystore" \
     --ks-pass "pass:${JARVISWRT_KEYSTORE_PASSWORD:-android}" \
     --key-pass "pass:${JARVISWRT_KEY_PASSWORD:-${JARVISWRT_KEYSTORE_PASSWORD:-android}}" \
-    --out dist/JarvisWrt-v4.3.apk "$OUT/aligned.apk"
+    --out dist/JarvisWrt-v4.4.apk "$OUT/aligned.apk"
   rm -f "$OUT/release.keystore"
 else
   echo "== sign (debug key sekali pakai) =="
@@ -120,16 +163,16 @@ else
     -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=Android Debug,O=DzaWrt,C=ID" >/dev/null 2>&1
   "$BT/apksigner" sign --ks "$OUT/debug.keystore" --ks-pass pass:android \
-    --key-pass pass:android --out dist/JarvisWrt-v4.3.apk "$OUT/aligned.apk"
+    --key-pass pass:android --out dist/JarvisWrt-v4.4.apk "$OUT/aligned.apk"
 fi
 
 echo "== verifikasi APK =="
-"$BT/apksigner" verify --verbose dist/JarvisWrt-v4.3.apk
-"$BT/aapt2" dump badging dist/JarvisWrt-v4.3.apk > "$OUT/badging.txt"
+"$BT/apksigner" verify --verbose dist/JarvisWrt-v4.4.apk
+"$BT/aapt2" dump badging dist/JarvisWrt-v4.4.apk > "$OUT/badging.txt"
 head -5 "$OUT/badging.txt"
 python3 - <<'PY' | tee dist/isi-apk.txt
 import zipfile
-with zipfile.ZipFile("dist/JarvisWrt-v4.3.apk") as z:
+with zipfile.ZipFile("dist/JarvisWrt-v4.4.apk") as z:
     for n in z.namelist():
         print(n)
 PY
@@ -146,13 +189,14 @@ go version
   -o "$ROOT/dist/JarvisWrt-PC-Setup.exe" .)
 ls -lh dist/JarvisWrt-PC-Setup.exe
 
-cd dist && sha256sum JarvisWrt-v4.3.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
+cd dist && sha256sum JarvisWrt-v4.4.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
 {
-  echo "# JarvisWrt HP v4.3 + PC v4.3"
+  echo "# JarvisWrt HP v4.4 + PC v4.4"
   echo
   echo "## What's new"
   echo
-  echo "- JarvisWrt for Android v4.3 and JarvisWrt for Windows PC v4.3 in one release."
+  echo "- JarvisWrt for Android v4.4 and JarvisWrt for Windows PC v4.4 in one release."
+  echo "- Fixed embedded Tailscale login loop: daemon nil-netmap panic after registration patched at source; same login URL is not reopened."
   echo "- Embedded Tailscale daemon restarts automatically (max 3x) if it crashes after login; full panic log shown on failure."
   echo "- Embedded Tailscale daemon auto-starts when the app opens; login page opens instantly (streaming) like OpenWrt login, with fast failure messages."
   echo "- Embedded Tailscale (userspace, JarvisWrt-only tunnel): remote mode connects without opening the Tailscale app; first login via browser or auth key."
@@ -162,7 +206,8 @@ cd dist && sha256sum JarvisWrt-v4.3.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
   echo
   echo "## Pembaruan"
   echo
-  echo "- JarvisWrt Android v4.3 dan JarvisWrt PC Windows v4.3 dalam satu rilis."
+  echo "- JarvisWrt Android v4.4 dan JarvisWrt PC Windows v4.4 dalam satu rilis."
+  echo "- Loop login Tailscale tertanam diperbaiki: panic nil-netmap daemon sesudah registrasi dipatch di sumber; URL login sama tidak dibuka berulang."
   echo "- Daemon Tailscale tertanam restart otomatis (maks 3x) bila crash sesudah login; log panic utuh tampil bila gagal."
   echo "- Daemon Tailscale tertanam langsung aktif saat aplikasi dibuka; halaman login langsung terbuka (streaming) seperti login OpenWrt, gagal-cepat dengan pesan jelas."
   echo "- Tailscale tertanam (userspace, tunnel khusus JarvisWrt): mode Jauh konek tanpa membuka aplikasi Tailscale; login pertama lewat browser atau auth key."
@@ -174,4 +219,4 @@ cd dist && sha256sum JarvisWrt-v4.3.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
   echo
   sed 's/^/    /' SHA256SUMS.txt
 } > notes.md
-echo "Selesai: dist/JarvisWrt-v4.3.apk + dist/JarvisWrt-PC-Setup.exe"
+echo "Selesai: dist/JarvisWrt-v4.4.apk + dist/JarvisWrt-PC-Setup.exe"

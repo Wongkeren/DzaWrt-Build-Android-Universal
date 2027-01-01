@@ -1887,6 +1887,18 @@ public class TestMain {
                     && small.length() <= 700);
             check("ts v4.3 log kecil kosong jujur",
                     TsLogic.smallLog("").contains("kosong"));
+            // v4.4 loop login: URL sama tidak dibuka berulang
+            check("ts v4.4 URL login sama tidak dibuka ulang",
+                    !TsLogic.shouldOpenLogin(
+                            "https://login.tailscale.com/a/x",
+                            "https://login.tailscale.com/a/x")
+                    && TsLogic.shouldOpenLogin(
+                            "https://login.tailscale.com/a/y",
+                            "https://login.tailscale.com/a/x")
+                    && TsLogic.shouldOpenLogin(
+                            "https://login.tailscale.com/a/x", "")
+                    && !TsLogic.shouldOpenLogin("", "")
+                    && !TsLogic.shouldOpenLogin(null, ""));
             check("ts tertanam pesan jujur login sekali",
                     TsLogic.friendly(need).contains("login sekali"));
 

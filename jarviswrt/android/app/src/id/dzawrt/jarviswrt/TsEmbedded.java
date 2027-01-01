@@ -51,10 +51,16 @@ public final class TsEmbedded {
 
     private static final java.util.concurrent.atomic.AtomicBoolean
             loginFired = new java.util.concurrent.atomic.AtomicBoolean();
+    /** v4.4: URL login terakhir yang dibuka; URL sama tidak
+     *  dibuka lagi antar-ensure/restart (loop login). */
+    private static volatile String lastOpenedLoginUrl = "";
     private static void fireLogin(LoginListener l, String url) {
-        if (l == null || url == null || url.isEmpty()) return;
-        if (loginFired.compareAndSet(false, true))
+        if (l == null || !TsLogic.shouldOpenLogin(url, lastOpenedLoginUrl))
+            return;
+        if (loginFired.compareAndSet(false, true)) {
+            lastOpenedLoginUrl = url;
             try { l.onLoginUrl(url); } catch (RuntimeException ignored) {}
+        }
     }
 
     /** Daftarkan konteks aplikasi (Main/Settings onCreate) agar
@@ -209,6 +215,10 @@ public final class TsEmbedded {
                 }
                 r.status = st == null ? new TsLogic.Status() : st;
                 r.ok = r.status.running();
+                if (r.ok) { // login selesai: URL lama tidak dibuka lagi
+                    streamedLoginUrl = "";
+                    lastOpenedLoginUrl = "";
+                }
                 if (r.loginUrl.isEmpty())
                     r.loginUrl = !streamedLoginUrl.isEmpty()
                             ? streamedLoginUrl : r.status.authUrl;

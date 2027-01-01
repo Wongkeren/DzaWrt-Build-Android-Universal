@@ -104,6 +104,13 @@ public final class TsLogic {
         return s.length() > 700 ? s.substring(s.length() - 700) : s;
     }
 
+    /** v4.4: URL login yang sama jangan dibuka berulang —
+     *  loop login sesudah node terdaftar (daemon crash lalu
+     *  restart membuka URL lama lagi). URL baru tetap dibuka. */
+    public static boolean shouldOpenLogin(String url, String lastOpened) {
+        return url != null && !url.isEmpty() && !url.equals(lastOpened);
+    }
+
     /** Pesan status jujur Bahasa Indonesia. */
     public static String friendly(Status s) {
         if (s == null) return "Tailscale tertanam belum jalan.";

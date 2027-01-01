@@ -259,7 +259,7 @@ public class SettingsActivity extends Activity {
         save.setLayoutParams(slp);
         root.addView(save);
 
-        TextView version = Ui.text(this, "JarvisWrt v4.3", 12, Ui.MUTED, false);
+        TextView version = Ui.text(this, "JarvisWrt v4.4", 12, Ui.MUTED, false);
         version.setGravity(Gravity.CENTER);
         version.setPadding(0, Ui.dp(this, 12), 0, 0);
         root.addView(version);
