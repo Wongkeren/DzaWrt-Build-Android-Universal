@@ -11,13 +11,13 @@ Build aplikasi Android profesional oleh **DzaWrt** — developer mandiri OpenWrt
 
 ## Aplikasi
 
-- **JarvisWrt** (`jarviswrt/`) — remote OpenWrt untuk HP Android v3.9 dan PC Windows v4.0: status, perintah suara/tombol, terminal SSH, Web UI LuCI, File Manager, mode Lokal (LAN) dan Jauh (Tailscale). Ini aplikasi asli DzaWrt; detail di `jarviswrt/README.md`.
+- **JarvisWrt** (`jarviswrt/`) — remote OpenWrt untuk HP Android v4.4 dan PC Windows v4.0: status, perintah suara/tombol, terminal SSH, Web UI LuCI, File Manager, mode Lokal (LAN) dan Jauh (Tailscale). Versi HP v4.4 membawa daemon Tailscale tertanam supaya bisa tersambung dari jauh tanpa membuka aplikasi Tailscale terpisah (login tailnet sekali, sesudah itu otomatis), tombol Simpan IP + Key sekali simpan, dan versi tampil di tampilan utama. Ini aplikasi asli DzaWrt; detail di `jarviswrt/README.md`. Catatan jujur: v4.4 sudah terbit resmi di Release, bukti uji di HP menyusul.
 - **Contoh universal** (`android/`) — aplikasi contoh/template pembuktian jalur build satu APK untuk semua arsitektur.
 
 ## Fitur
 
-- Satu APK untuk semua HP: dex universal, **tanpa split ABI**, tanpa library native khusus arsitektur — tidak ada APK arm64/arm32/x86 terpisah yang membingungkan.
-- Verifikasi otomatis: APK wajib berisi `classes*.dex`, dan build **gagal** bila ditemukan library native khusus (`lib/*/*.so`), sehingga klaim universal dapat dipertanggungjawabkan.
+- Satu APK tanpa split ABI — tidak ada APK arm64/arm32/x86 terpisah yang membingungkan. Contoh universal murni dex tanpa library native. JarvisWrt HP sejak v4.4 memuat satu library native, daemon Tailscale tertanam `lib/arm64-v8a/libtailscale.so`, jadi mode Jauh tertanam khusus HP arm64; mode Lokal tetap jalan dari dex-nya.
+- Verifikasi otomatis: APK wajib berisi `classes*.dex`. Contoh universal **gagal** build bila ditemukan library native khusus (`lib/*/*.so`); JarvisWrt wajib memuat `lib/arm64-v8a/libtailscale.so`.
 - Hasil build diterbitkan ke Release baru bertag unik: JarvisWrt `jarviswrt-<tanggal>-run<id>` (APK HP + exe PC + `SHA256SUMS.txt`), contoh universal `android-<tanggal>-run<id>`.
 - Tiap run menerbitkan Release baru bertag unik; Release lama tetap tersimpan di GitHub; builder tidak pernah menghapus atau menimpa hasil apa pun, penghapusan hanya manual oleh pemilik repo.
 
@@ -34,7 +34,7 @@ Buka tab **Actions** → **Build Android Universal** → **Run workflow** → pi
 
 ## Syarat dan langkah pasang (pemula)
 
-Syarat JarvisWrt: HP Android 8.0 ke atas (minSdk 26) atau PC Windows 64-bit, plus agen JarvisWrt di OpenWrt. Syarat contoh universal: HP Android 7.0 ke atas (minSdk 24).
+Syarat JarvisWrt: HP Android 8.0 ke atas (minSdk 26; mode Jauh tertanam butuh HP arm64) atau PC Windows 64-bit, plus agen JarvisWrt di OpenWrt. Mode Jauh HP bisa memakai Tailscale tertanam di aplikasi (login sekali) atau aplikasi Tailscale terpisah; mode Jauh PC tetap memakai Tailscale di PC dan OpenWrt. Syarat contoh universal: HP Android 7.0 ke atas (minSdk 24).
 
 Langkah berurutan:
 
@@ -50,7 +50,7 @@ Source aplikasi lain dapat menggantikan isi folder `android/` selama tetap tanpa
 ## Catatan penting
 
 - APK belum ditandatangani untuk distribusi Play Store. Signing konsisten hanya bila pemilik repo mengisi GitHub Secrets keystore JarvisWrt; tanpa itu debug key sekali pakai dipakai dan catatan Release menyatakannya.
-- Universal berarti arsitektur CPU, bukan jaminan semua versi Android. Versi Android minimum mengikuti `minSdk` aplikasi terpilih.
+- Universal berarti satu APK tanpa split ABI, bukan jaminan semua versi Android. Versi Android minimum mengikuti `minSdk` aplikasi terpilih, dan Tailscale tertanam JarvisWrt khusus arm64.
 - Pasang APK hanya dari Release repositori ini dan selalu verifikasi checksum-nya.
 
 ## Dukungan
