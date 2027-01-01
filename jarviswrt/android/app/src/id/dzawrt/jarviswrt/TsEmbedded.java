@@ -4,7 +4,7 @@ import android.content.Context;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileOutputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/** Tailscale tertanam v4.1: daemon tailscaled resmi (userspace
+/** Tailscale tertanam v4.2: daemon tailscaled resmi (userspace
  *  networking, setara tsnet) dibundel sebagai libtailscale.so
  *  (PIE arm64, daemon+CLI satu binary) dan dijalankan sebagai
  *  proses anak aplikasi. Tunnel HANYA untuk JarvisWrt lewat
@@ -31,8 +31,31 @@ public final class TsEmbedded {
     private TsEmbedded() {}
 
     private static Process daemon;
+    private static Process upProcess;
+    private static volatile String streamedLoginUrl = "";
     private static Context appContext;
     private static Prefs appPrefs;
+
+    /** Callback login streaming v4.2: dipanggil begitu URL login
+     *  muncul dari keluaran CLI/status, TANPA menunggu proses
+     *  konek selesai — browser langsung terbuka seperti login
+     *  OpenWrt. Dipanggil dari thread latar. */
+    public interface LoginListener {
+        void onLoginUrl(String url);
+        void onProgress(String message);
+    }
+
+    private static void progress(LoginListener l, String msg) {
+        if (l != null) try { l.onProgress(msg); } catch (RuntimeException ignored) {}
+    }
+
+    private static final java.util.concurrent.atomic.AtomicBoolean
+            loginFired = new java.util.concurrent.atomic.AtomicBoolean();
+    private static void fireLogin(LoginListener l, String url) {
+        if (l == null || url == null || url.isEmpty()) return;
+        if (loginFired.compareAndSet(false, true))
+            try { l.onLoginUrl(url); } catch (RuntimeException ignored) {}
+    }
 
     /** Daftarkan konteks aplikasi (Main/Settings onCreate) agar
      *  transport SSH bisa menyalakan daemon otomatis. */
@@ -40,6 +63,40 @@ public final class TsEmbedded {
         appContext = ctx.getApplicationContext();
         appPrefs = prefs;
         AgentClient.preConnect = TsEmbedded::ensureIfNeeded;
+        // v4.2: daemon langsung aktif saat aplikasi dibuka bila
+        // Tailscale tertanam dipilih — tidak menunggu tombol.
+        if (prefs.tsEmbedded()) autoStart();
+    }
+
+    private static volatile boolean warming;
+    /** Panaskan daemon di latar: nyalakan sekarang, dan bila
+     *  identitas sudah tersimpan (Stopped) langsung up agar
+     *  Running sebelum user menekan apa pun. Bila NeedsLogin,
+     *  berhenti di situ — URL login dibuka saat tombol ditekan. */
+    public static void autoStart() {
+        if (appContext == null || appPrefs == null || warming) return;
+        if (!bundled(appContext)) return;
+        warming = true;
+        Thread t = new Thread(() -> {
+            try {
+                synchronized (LOCK) { startDaemon(appContext); }
+                long until = System.currentTimeMillis() + 15000;
+                TsLogic.Status st = null;
+                while (System.currentTimeMillis() < until) {
+                    if (daemon != null && !daemon.isAlive()) return;
+                    st = status(appContext);
+                    if (st != null && !st.backendState.isEmpty()) break;
+                    Thread.sleep(300);
+                }
+                if (st != null && !st.running() && !st.needsLogin())
+                    synchronized (LOCK) {
+                        runUpStreaming(appContext, appPrefs, null);
+                    }
+            } catch (Exception ignored) {
+            } finally { warming = false; }
+        });
+        t.setDaemon(true);
+        t.start();
     }
 
     /** Dipanggil transport SSH sebelum konek mode Jauh tertanam. */
@@ -80,8 +137,18 @@ public final class TsEmbedded {
     /** Pastikan daemon jalan + login + status Running.
      *  Panggil dari thread latar. timeoutMs batas total. */
     public static Result ensure(Context ctx, Prefs prefs, long timeoutMs) {
+        return ensure(ctx, prefs, timeoutMs, null);
+    }
+
+    /** v4.2: login streaming — URL login diteruskan ke listener
+     *  begitu muncul; gagal-cepat bila daemon mati (pesan +
+     *  ekor log), tidak macet di "Menyalakan…". */
+    public static Result ensure(Context ctx, Prefs prefs, long timeoutMs,
+                                LoginListener listener) {
         synchronized (LOCK) {
             Result r = new Result();
+            loginFired.set(false);
+            streamedLoginUrl = "";
             if (!bundled(ctx)) {
                 r.message = "Binary Tailscale tertanam tidak ada di "
                         + "APK ini (arsitektur HP belum didukung). "
@@ -90,30 +157,50 @@ public final class TsEmbedded {
             }
             long deadline = System.currentTimeMillis() + timeoutMs;
             try {
+                progress(listener, "Menyalakan Tailscale tertanam…");
                 startDaemon(ctx);
-                // Tunggu socket CLI menjawab.
+                // Tunggu socket CLI menjawab, gagal-cepat bila
+                // daemon mati atau 15 detik tidak menjawab.
                 TsLogic.Status st = null;
-                while (System.currentTimeMillis() < deadline) {
+                long socketUntil = Math.min(deadline,
+                        System.currentTimeMillis() + 15000);
+                while (System.currentTimeMillis() < socketUntil) {
+                    if (daemon != null && !daemon.isAlive())
+                        throw new IOException("daemon berhenti. "
+                                + logTail(ctx));
                     st = status(ctx);
                     if (st != null && !st.backendState.isEmpty()) break;
-                    Thread.sleep(400);
+                    Thread.sleep(300);
                 }
-                if (st == null) st = new TsLogic.Status();
+                if (st == null || st.backendState.isEmpty())
+                    throw new IOException("daemon tidak menjawab "
+                            + "dalam 15 detik. " + logTail(ctx));
                 if (!st.running()) {
-                    String upOut = runUp(ctx, prefs);
-                    r.loginUrl = TsLogic.extractLoginUrl(upOut);
+                    progress(listener, st.needsLogin()
+                            ? "Membuka halaman login Tailscale…"
+                            : "Menghubungkan Tailscale tertanam…");
+                    runUpStreaming(ctx, prefs, listener);
                     while (System.currentTimeMillis() < deadline) {
+                        if (daemon != null && !daemon.isAlive())
+                            throw new IOException("daemon berhenti. "
+                                    + logTail(ctx));
                         st = status(ctx);
                         if (st != null && st.running()) break;
-                        if (r.loginUrl.isEmpty() && st != null
-                                && !st.authUrl.isEmpty())
-                            r.loginUrl = st.authUrl;
-                        Thread.sleep(600);
+                        String url = !streamedLoginUrl.isEmpty()
+                                ? streamedLoginUrl
+                                : (st == null ? "" : st.authUrl);
+                        if (!url.isEmpty()) {
+                            r.loginUrl = url;
+                            fireLogin(listener, url);
+                        }
+                        Thread.sleep(500);
                     }
                 }
                 r.status = st == null ? new TsLogic.Status() : st;
                 r.ok = r.status.running();
-                if (r.loginUrl.isEmpty()) r.loginUrl = r.status.authUrl;
+                if (r.loginUrl.isEmpty())
+                    r.loginUrl = !streamedLoginUrl.isEmpty()
+                            ? streamedLoginUrl : r.status.authUrl;
                 r.message = TsLogic.friendly(r.status);
                 return r;
             } catch (Exception e) {
@@ -123,6 +210,27 @@ public final class TsEmbedded {
                                 : e.getMessage());
                 return r;
             }
+        }
+    }
+
+    /** Ekor log daemon untuk pesan gagal-cepat (tanpa rahasia:
+     *  log daemon tidak memuat auth key/kunci agen). */
+    private static String logTail(Context ctx) {
+        try {
+            File log = new File(stateDir(ctx), "tailscaled.log");
+            if (!log.isFile() || log.length() == 0) return "";
+            long skip = Math.max(0, log.length() - 600);
+            byte[] buf = new byte[(int) (log.length() - skip)];
+            try (FileInputStream in = new FileInputStream(log)) {
+                long skipped = in.skip(skip);
+                int n = in.read(buf);
+                if (n <= 0) return "";
+                String tail = new String(buf, 0, n,
+                        StandardCharsets.UTF_8).trim();
+                return tail.isEmpty() ? "" : "Log: " + tail;
+            }
+        } catch (IOException e) {
+            return "";
         }
     }
 
@@ -180,7 +288,7 @@ public final class TsEmbedded {
 
     public static TsLogic.Status status(Context ctx) {
         try {
-            String json = cli(ctx, 8000, "status", "--json");
+            String json = cli(ctx, 1500, "status", "--json");
             int i = json.indexOf('{');
             if (i > 0) json = json.substring(i);
             return TsLogic.parseStatus(json);
@@ -189,24 +297,55 @@ public final class TsEmbedded {
         }
     }
 
-    private static String runUp(Context ctx, Prefs prefs) {
+    /** v4.2: jalankan `tailscale up` streaming baris demi baris
+     *  di latar. Begitu URL login tercetak, listener langsung
+     *  dipanggil (browser terbuka detik itu juga); proses up
+     *  TIDAK dibunuh — ia menyelesaikan login sesudah user
+     *  menyetujui di browser. Satu proses up saja. */
+    private static void runUpStreaming(Context ctx, Prefs prefs,
+                                       LoginListener listener) {
+        if (upProcess != null && upProcess.isAlive()) {
+            if (!streamedLoginUrl.isEmpty())
+                fireLogin(listener, streamedLoginUrl);
+            return;
+        }
         try {
-            List<String> args = new ArrayList<>();
-            args.add("up");
-            args.add("--hostname=" + TsLogic.HOSTNAME);
-            args.add("--accept-dns=false");
-            args.add("--accept-routes=false");
-            args.add("--shields-up=false");
+            List<String> cmd = new ArrayList<>();
+            cmd.add(binary(ctx).getAbsolutePath());
+            cmd.add("--socket=" + socketFile(ctx).getAbsolutePath());
+            cmd.add("up");
+            cmd.add("--hostname=" + TsLogic.HOSTNAME);
+            cmd.add("--accept-dns=false");
+            cmd.add("--accept-routes=false");
+            cmd.add("--shields-up=false");
             String authKey = prefs.tsAuthKey();
             if (authKey != null && !authKey.trim().isEmpty())
-                args.add("--auth-key=" + authKey.trim());
-            // up tanpa auth key menunggu login browser; jangan
-            // blokir lama — URL login diambil dari keluaran/status.
-            return cli(ctx, authKey != null && !authKey.trim().isEmpty()
-                    ? 60000 : 12000,
-                    args.toArray(new String[0]));
-        } catch (Exception e) {
-            return "";
+                cmd.add("--auth-key=" + authKey.trim());
+            ProcessBuilder pb = new ProcessBuilder(cmd);
+            pb.environment().put("TS_BE_CLI", "1");
+            pb.environment().put("HOME", stateDir(ctx).getAbsolutePath());
+            pb.redirectErrorStream(true);
+            upProcess = pb.start();
+            final Process p = upProcess;
+            Thread reader = new Thread(() -> {
+                try (BufferedReader br = new BufferedReader(
+                        new InputStreamReader(p.getInputStream(),
+                                StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        String url = TsLogic.loginUrlFromLine(line);
+                        if (!url.isEmpty()) {
+                            streamedLoginUrl = url;
+                            fireLogin(listener, url);
+                        }
+                    }
+                } catch (IOException ignored) {}
+            });
+            reader.setDaemon(true);
+            reader.start();
+        } catch (IOException ignored) {
+            // Status polling di ensure() tetap jalan; gagal-cepat
+            // lewat cek daemon + logTail.
         }
     }
 

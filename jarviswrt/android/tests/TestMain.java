@@ -1852,6 +1852,19 @@ public class TestMain {
                             "To authenticate, visit: https://login.tailscale.com/a/xyz\n"));
             check("ts tertanam status rusak aman",
                     !TsLogic.parseStatus("bukan json").running());
+            // v4.2 login streaming: URL dari baris keluaran CLI
+            eq("ts v4.2 URL login dari baris streaming",
+                    "https://login.tailscale.com/a/stream1",
+                    TsLogic.loginUrlFromLine(
+                            "To authenticate, visit:\nhttps://login.tailscale.com/a/stream1"));
+            check("ts v4.2 baris tanpa URL kosong",
+                    TsLogic.loginUrlFromLine("Starting tailscaled...").isEmpty()
+                    && TsLogic.loginUrlFromLine(null).isEmpty()
+                    && TsLogic.loginUrlFromLine("").isEmpty());
+            eq("ts v4.2 URL login di tengah baris",
+                    "https://login.tailscale.com/a/mid2",
+                    TsLogic.loginUrlFromLine(
+                            "visit https://login.tailscale.com/a/mid2 to continue"));
             check("ts tertanam pesan jujur login sekali",
                     TsLogic.friendly(need).contains("login sekali"));
 

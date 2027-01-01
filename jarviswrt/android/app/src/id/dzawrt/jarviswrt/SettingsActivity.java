@@ -68,6 +68,13 @@ public class SettingsActivity extends Activity {
         buildUi();
         loadValues();
         initVoiceTts();
+        // v4.2: daemon langsung aktif saat Pengaturan dibuka
+        // bila Tailscale tertanam dipilih.
+        if (tsEmbeddedCheck.isChecked()) {
+            TsEmbedded.autoStart();
+            tsStatus.setText("Daemon Tailscale tertanam aktif "
+                    + "otomatis. Tekan Login / Konek bila perlu login.");
+        }
     }
 
     @Override
@@ -252,7 +259,7 @@ public class SettingsActivity extends Activity {
         save.setLayoutParams(slp);
         root.addView(save);
 
-        TextView version = Ui.text(this, "JarvisWrt v4.1", 12, Ui.MUTED, false);
+        TextView version = Ui.text(this, "JarvisWrt v4.2", 12, Ui.MUTED, false);
         version.setGravity(Gravity.CENTER);
         version.setPadding(0, Ui.dp(this, 12), 0, 0);
         root.addView(version);
@@ -266,7 +273,7 @@ public class SettingsActivity extends Activity {
         setContentView(outer);
     }
 
-    // ---------------- Tailscale tertanam v4.1 ----------------
+    // ---------------- Tailscale tertanam v4.2 ----------------
     private LinearLayout buildTsCard() {
         LinearLayout card = Ui.card(this);
         card.addView(Ui.text(this, "🌍 Tailscale tertanam", 17, Ui.TEXT, true));
@@ -284,6 +291,14 @@ public class SettingsActivity extends Activity {
         tsEmbeddedCheck.setTextColor(Ui.TEXT);
         tsEmbeddedCheck.setTextSize(15);
         card.addView(tsEmbeddedCheck);
+        tsEmbeddedCheck.setOnCheckedChangeListener((v, on) -> {
+            prefs.setTsEmbedded(on);
+            if (on) {
+                TsEmbedded.autoStart();
+                tsStatus.setText("Daemon Tailscale tertanam "
+                        + "dinyalakan…");
+            }
+        });
         tsAuthKey = field(card, "Auth key Tailscale (opsional)",
                 "kosongkan = login browser sekali",
                 InputType.TYPE_CLASS_TEXT
@@ -298,6 +313,29 @@ public class SettingsActivity extends Activity {
         return card;
     }
 
+    /** v4.2: URL login dibuka di browser begitu muncul
+     *  (streaming), tanpa menunggu proses konek selesai. */
+    private TsEmbedded.LoginListener tsLoginListener(TextView status) {
+        return new TsEmbedded.LoginListener() {
+            @Override public void onLoginUrl(String url) {
+                ui.post(() -> {
+                    status.setText("Halaman login Tailscale dibuka. "
+                            + "Setujui di browser, lalu kembali "
+                            + "ke JarvisWrt.");
+                    status.setTextColor(Ui.MUTED);
+                    try {
+                        startActivity(new android.content.Intent(
+                                android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse(url)));
+                    } catch (RuntimeException ignored) {}
+                });
+            }
+            @Override public void onProgress(String message) {
+                ui.post(() -> status.setText(message));
+            }
+        };
+    }
+
     private void connectTsEmbedded(Button button) {
         prefs.setTsEmbedded(tsEmbeddedCheck.isChecked());
         prefs.saveTsAuthKey(tsAuthKey.getText().toString());
@@ -305,18 +343,12 @@ public class SettingsActivity extends Activity {
         tsStatus.setText("Menyalakan Tailscale tertanam…");
         tsStatus.setTextColor(Ui.MUTED);
         exec.execute(() -> {
-            TsEmbedded.Result r = TsEmbedded.ensure(this, prefs, 45000);
+            TsEmbedded.Result r = TsEmbedded.ensure(this, prefs, 45000,
+                    tsLoginListener(tsStatus));
             ui.post(() -> {
                 Ui.stopBusy(button, r.ok ? "Terhubung" : "Belum terhubung");
                 tsStatus.setText(r.message);
                 tsStatus.setTextColor(r.ok ? 0xFF86EFAC : 0xFFFCA5A5);
-                if (!r.ok && r.loginUrl != null && !r.loginUrl.isEmpty()) {
-                    try {
-                        startActivity(new android.content.Intent(
-                                android.content.Intent.ACTION_VIEW,
-                                android.net.Uri.parse(r.loginUrl)));
-                    } catch (RuntimeException ignored) {}
-                }
             });
         });
     }
@@ -676,19 +708,13 @@ public class SettingsActivity extends Activity {
         prefs.saveTsAuthKey(tsAuthKey.getText().toString());
         exec.execute(() -> {
             if (cfg.socksPort > 0) {
-                TsEmbedded.Result tr = TsEmbedded.ensure(this, prefs, 45000);
+                TsEmbedded.Result tr = TsEmbedded.ensure(this, prefs, 45000,
+                        tsLoginListener(testResult));
                 if (!tr.ok) {
                     ui.post(() -> {
                         Ui.stopBusy(test, "Gagal");
                         testResult.setText(tr.message);
                         testResult.setTextColor(0xFFFCA5A5);
-                        if (tr.loginUrl != null && !tr.loginUrl.isEmpty()) {
-                            try {
-                                startActivity(new android.content.Intent(
-                                        android.content.Intent.ACTION_VIEW,
-                                        android.net.Uri.parse(tr.loginUrl)));
-                            } catch (RuntimeException ignored) {}
-                        }
                     });
                     return;
                 }

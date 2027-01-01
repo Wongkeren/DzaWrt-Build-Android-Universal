@@ -3,7 +3,7 @@ package id.dzawrt.jarviswrt;
 import java.util.List;
 import java.util.Map;
 
-/** Logika murni Tailscale tertanam v4.1: parsing status CLI
+/** Logika murni Tailscale tertanam v4.2: parsing status CLI
  *  (tailscale status --json) dan URL login. Tanpa Android,
  *  bisa diuji sandbox. */
 public final class TsLogic {
@@ -57,6 +57,12 @@ public final class TsLogic {
                 && text.charAt(end) != '"' && text.charAt(end) != '\'')
             end++;
         return text.substring(i, end);
+    }
+
+    /** v4.2: URL login dari satu baris keluaran streaming CLI.
+     *  Baris tanpa URL menghasilkan "" agar pembaca lanjut. */
+    public static String loginUrlFromLine(String line) {
+        return extractLoginUrl(line == null ? "" : line.trim());
     }
 
     /** Pesan status jujur Bahasa Indonesia. */
