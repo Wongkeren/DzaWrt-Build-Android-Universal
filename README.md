@@ -60,3 +60,7 @@ Pertanyaan, laporan masalah, dan permintaan fitur silakan dibuka melalui tab **I
 ---
 
 **DzaWrt** — OpenWrt builder & developer mandiri untuk STB Amlogic dan jaringan rumahan.
+
+## Lisensi
+
+Kode DzaWrt di repositori ini dilisensikan di bawah GNU General Public License v3.0 (GPL-3.0), lihat file `LICENSE`. Komponen pihak ketiga yang dipakai atau dibundel tetap tunduk pada lisensi masing-masing.
