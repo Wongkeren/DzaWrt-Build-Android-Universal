@@ -24,6 +24,7 @@ import com.jcraft.jsch.ChannelShell;
 import com.jcraft.jsch.HostKey;
 import com.jcraft.jsch.HostKeyRepository;
 import com.jcraft.jsch.JSch;
+import com.jcraft.jsch.ProxySOCKS5;
 import com.jcraft.jsch.Session;
 import com.jcraft.jsch.UIKeyboardInteractive;
 import com.jcraft.jsch.UserInfo;
@@ -73,6 +74,7 @@ public class TerminalActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = new Prefs(this);
+        TsEmbedded.init(this, prefs);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildUi();
         term.setFontSp(prefs.fontSp());
@@ -444,8 +446,14 @@ public class TerminalActivity extends Activity {
                 + " lewat " + prefs.connectionBadge() + "…\n");
         io.execute(() -> {
             try {
+                boolean embedded = !prefs.localMode() && prefs.tsEmbedded();
+                if (embedded)
+                    TsEmbedded.ensureIfNeeded(TsLogic.SOCKS_PORT);
                 JSch jsch = new JSch();
                 Session s = jsch.getSession(user, sshHost, port);
+                if (embedded)
+                    s.setProxy(new ProxySOCKS5("127.0.0.1",
+                            TsLogic.SOCKS_PORT));
                 if (password != null && !password.isEmpty()) s.setPassword(password);
                 s.setConfig("StrictHostKeyChecking", "yes");
                 s.setConfig("PreferredAuthentications",
@@ -457,7 +465,7 @@ public class TerminalActivity extends Activity {
                 s.setConfig("TCPKeepAlive", "yes");
                 s.setServerAliveInterval(15_000);
                 s.setServerAliveCountMax(4);
-                s.connect(8_000);
+                s.connect(15_000);
                 if (gen != generation || destroyed) {
                     // Sudah digantikan sesi baru / layar ditutup
                     // selama menghubungkan: jangan timpa sesi baru.

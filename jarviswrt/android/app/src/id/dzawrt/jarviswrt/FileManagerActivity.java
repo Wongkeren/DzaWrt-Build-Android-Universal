@@ -106,6 +106,7 @@ public class FileManagerActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = new Prefs(this);
+        TsEmbedded.init(this, prefs);
         buildUi();
         PinGate.require(this, prefs, "File Manager terkunci", this::start);
     }

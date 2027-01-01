@@ -50,6 +50,27 @@ if [ ! -f "$APP/app/lib-jars/jsch-2.28.9.jar" ]; then
 fi
 echo "$JSCH_SHA  $APP/app/lib-jars/jsch-2.28.9.jar" | sha256sum -c -
 
+echo "== Tailscale tertanam (tailscaled userspace, PIE arm64) =="
+# v4.1: satu binary daemon+CLI dari sumber resmi Tailscale,
+# userspace-networking + SOCKS5 lokal, tunnel hanya JarvisWrt.
+TS_VER="v1.106.6"
+TS_LIB="$APP/app/jniLibs/arm64-v8a/libtailscale.so"
+mkdir -p "$(dirname "$TS_LIB")"
+if [ ! -s "$TS_LIB" ]; then
+  command -v go >/dev/null || { echo "Go tidak ditemukan untuk tailscaled tertanam"; exit 1; }
+  TS_SRC="$ROOT/.cache-tailscale-src"
+  if [ ! -d "$TS_SRC/.git" ]; then
+    rm -rf "$TS_SRC"
+    git clone --depth 1 --branch "$TS_VER" \
+      https://github.com/tailscale/tailscale.git "$TS_SRC"
+  fi
+  (cd "$TS_SRC" && GOOS=android GOARCH=arm64 CGO_ENABLED=0 \
+    go build -buildmode=pie \
+    -tags 'ts_include_cli ts_omit_ssh ts_omit_systray ts_omit_drive ts_omit_webclient ts_omit_acme ts_omit_appconnectors ts_omit_captiveportal ts_omit_bird ts_omit_oauthkey' \
+    -trimpath -ldflags '-s -w' -o "$TS_LIB" ./cmd/tailscaled)
+fi
+ls -lh "$TS_LIB"
+
 OUT="$ROOT/build-jarviswrt"
 rm -rf "$OUT"
 mkdir -p "$OUT/compiled" "$OUT/classes" "$OUT/dex" dist
@@ -75,11 +96,12 @@ python3 "$APP/tools/strip-method-parameters.py" \
   $(find "$OUT/classes" "$OUT/jarclasses" -name '*.class')
 test -f "$OUT/dex/classes.dex"
 cp "$OUT/unsigned.apk" "$OUT/with-dex.apk"
-python3 - "$OUT/with-dex.apk" "$OUT/dex/classes.dex" <<'PY'
+python3 - "$OUT/with-dex.apk" "$OUT/dex/classes.dex" "$TS_LIB" <<'PY'
 import sys, zipfile
-apk, dex = sys.argv[1], sys.argv[2]
+apk, dex, tslib = sys.argv[1], sys.argv[2], sys.argv[3]
 with zipfile.ZipFile(apk, "a", zipfile.ZIP_DEFLATED) as z:
     z.write(dex, "classes.dex")
+    z.write(tslib, "lib/arm64-v8a/libtailscale.so")
 PY
 "$BT/zipalign" -f -p 4 "$OUT/with-dex.apk" "$OUT/aligned.apk"
 
@@ -89,7 +111,7 @@ if [ -n "${JARVISWRT_KEYSTORE_BASE64:-}" ]; then
   "$BT/apksigner" sign --ks "$OUT/release.keystore" \
     --ks-pass "pass:${JARVISWRT_KEYSTORE_PASSWORD:-android}" \
     --key-pass "pass:${JARVISWRT_KEY_PASSWORD:-${JARVISWRT_KEYSTORE_PASSWORD:-android}}" \
-    --out dist/JarvisWrt-v4.0.apk "$OUT/aligned.apk"
+    --out dist/JarvisWrt-v4.1.apk "$OUT/aligned.apk"
   rm -f "$OUT/release.keystore"
 else
   echo "== sign (debug key sekali pakai) =="
@@ -98,23 +120,22 @@ else
     -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=Android Debug,O=DzaWrt,C=ID" >/dev/null 2>&1
   "$BT/apksigner" sign --ks "$OUT/debug.keystore" --ks-pass pass:android \
-    --key-pass pass:android --out dist/JarvisWrt-v4.0.apk "$OUT/aligned.apk"
+    --key-pass pass:android --out dist/JarvisWrt-v4.1.apk "$OUT/aligned.apk"
 fi
 
 echo "== verifikasi APK =="
-"$BT/apksigner" verify --verbose dist/JarvisWrt-v4.0.apk
-"$BT/aapt2" dump badging dist/JarvisWrt-v4.0.apk > "$OUT/badging.txt"
+"$BT/apksigner" verify --verbose dist/JarvisWrt-v4.1.apk
+"$BT/aapt2" dump badging dist/JarvisWrt-v4.1.apk > "$OUT/badging.txt"
 head -5 "$OUT/badging.txt"
 python3 - <<'PY' | tee dist/isi-apk.txt
 import zipfile
-with zipfile.ZipFile("dist/JarvisWrt-v4.0.apk") as z:
+with zipfile.ZipFile("dist/JarvisWrt-v4.1.apk") as z:
     for n in z.namelist():
         print(n)
 PY
 grep -q '^classes.*\.dex$' dist/isi-apk.txt
-if grep -q '^lib/.*/.*\.so$' dist/isi-apk.txt; then
-  echo 'Ada library native khusus; APK tidak diklaim universal penuh.'; exit 1
-fi
+grep -q '^lib/arm64-v8a/libtailscale\.so$' dist/isi-apk.txt || {
+  echo 'libtailscale.so tertanam tidak ada di APK'; exit 1; }
 rm -f dist/*.idsig
 
 echo "== build PC Windows (Go cross-compile) =="
@@ -125,20 +146,22 @@ go version
   -o "$ROOT/dist/JarvisWrt-PC-Setup.exe" .)
 ls -lh dist/JarvisWrt-PC-Setup.exe
 
-cd dist && sha256sum JarvisWrt-v4.0.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
+cd dist && sha256sum JarvisWrt-v4.1.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
 {
-  echo "# JarvisWrt HP v4.0 + PC v4.0"
+  echo "# JarvisWrt HP v4.1 + PC v4.1"
   echo
   echo "## What's new"
   echo
-  echo "- JarvisWrt for Android v4.0 and JarvisWrt for Windows PC v4.0 in one release."
+  echo "- JarvisWrt for Android v4.1 and JarvisWrt for Windows PC v4.1 in one release."
+  echo "- Embedded Tailscale (userspace, JarvisWrt-only tunnel): remote mode connects without opening the Tailscale app; first login via browser or auth key."
   echo "- Remote OpenWrt control from phone and PC: status, voice and button commands, SSH terminal, LuCI Web UI, and File Manager."
   echo "- Local mode on LAN and Remote mode over Tailscale, with automatic Local-first detection."
   echo "- Reboot and poweroff actions with confirmation."
   echo
   echo "## Pembaruan"
   echo
-  echo "- JarvisWrt Android v4.0 dan JarvisWrt PC Windows v4.0 dalam satu rilis."
+  echo "- JarvisWrt Android v4.1 dan JarvisWrt PC Windows v4.1 dalam satu rilis."
+  echo "- Tailscale tertanam (userspace, tunnel khusus JarvisWrt): mode Jauh konek tanpa membuka aplikasi Tailscale; login pertama lewat browser atau auth key."
   echo "- Kontrol OpenWrt jarak jauh dari HP dan PC: status, perintah suara dan tombol, terminal SSH, Web UI LuCI, dan File Manager."
   echo "- Mode Lokal di LAN dan mode Jauh lewat Tailscale, dengan deteksi otomatis Lokal lebih dulu."
   echo "- Aksi reboot dan poweroff dengan konfirmasi."
@@ -147,4 +170,4 @@ cd dist && sha256sum JarvisWrt-v4.0.apk JarvisWrt-PC-Setup.exe > SHA256SUMS.txt
   echo
   sed 's/^/    /' SHA256SUMS.txt
 } > notes.md
-echo "Selesai: dist/JarvisWrt-v4.0.apk + dist/JarvisWrt-PC-Setup.exe"
+echo "Selesai: dist/JarvisWrt-v4.1.apk + dist/JarvisWrt-PC-Setup.exe"

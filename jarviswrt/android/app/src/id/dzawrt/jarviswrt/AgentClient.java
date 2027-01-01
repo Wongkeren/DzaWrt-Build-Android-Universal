@@ -22,6 +22,7 @@ public final class AgentClient {
         public String password;
         public HostKeyStore hostKeys; // TOFU, sama simpanan dengan terminal
         public KeySaver keySaver;     // simpan kunci hasil sinkron otomatis
+        public int socksPort;          // >0 = lewat SOCKS5 Tailscale tertanam
 
         public boolean hasSshCredentials() {
             return password != null && !password.isEmpty();
@@ -108,6 +109,11 @@ public final class AgentClient {
         }
     }
     public static volatile Transport transport = new SshExecTransport();
+
+    /** Hook pra-koneksi (Tailscale tertanam): dipasang TsEmbedded
+     *  saat aplikasi mulai; sandbox tanpa Android membiarkannya null. */
+    public interface PreConnect { void ensure(int socksPort) throws Exception; }
+    public static volatile PreConnect preConnect;
 
     public static Outcome send(Config cfg, String key, String cmd, String confirmToken) {
         return send(cfg, key, cmd, confirmToken, null, null, null);
@@ -430,7 +436,7 @@ public final class AgentClient {
     public static String routeHint(String host) {
         return ConnectionMode.LOCAL.equals(ConnectionMode.classify(host))
                 ? "Cek WiFi/LAN + alamat Lokal."
-                : "Cek Tailscale HP + STB.";
+                : "Cek Tailscale tertanam/STB di Pengaturan.";
     }
 
     private static String badResponseMessage(Response r) {

@@ -37,6 +37,9 @@ public class SettingsActivity extends Activity {
     private EditText localAddress, remoteAddress, agentKey;
     private EditText sshPort, sshUser, sshPassword, webPort;
     private EditText pinCurrent, pinNew, pinConfirm;
+    private CheckBox tsEmbeddedCheck;
+    private EditText tsAuthKey;
+    private TextView tsStatus;
     private CheckBox webHttps;
     private TextView testResult, keyStatus, pinStatus;
     private Button saveKeyButton, pinSetButton, pinOffButton, showKeyButton;
@@ -58,6 +61,7 @@ public class SettingsActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = new Prefs(this);
+        TsEmbedded.init(this, prefs);
         chosenVoice = prefs.ttsVoiceName();
         chosenPitch = prefs.ttsPitch();
         chosenRate = prefs.ttsRate();
@@ -191,6 +195,7 @@ public class SettingsActivity extends Activity {
         testResult.setPadding(0, Ui.dp(this, 8), 0, 0);
         conn.addView(testResult);
         root.addView(conn);
+        root.addView(buildTsCard());
 
         LinearLayout ssh = Ui.card(this);
         ssh.addView(Ui.text(this, "SSH", 17, Ui.TEXT, true));
@@ -247,7 +252,7 @@ public class SettingsActivity extends Activity {
         save.setLayoutParams(slp);
         root.addView(save);
 
-        TextView version = Ui.text(this, "JarvisWrt v4.0", 12, Ui.MUTED, false);
+        TextView version = Ui.text(this, "JarvisWrt v4.1", 12, Ui.MUTED, false);
         version.setGravity(Gravity.CENTER);
         version.setPadding(0, Ui.dp(this, 12), 0, 0);
         root.addView(version);
@@ -259,6 +264,61 @@ public class SettingsActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         outer.addView(Tabs.bar(this, Tabs.SETTINGS));
         setContentView(outer);
+    }
+
+    // ---------------- Tailscale tertanam v4.1 ----------------
+    private LinearLayout buildTsCard() {
+        LinearLayout card = Ui.card(this);
+        card.addView(Ui.text(this, "🌍 Tailscale tertanam", 17, Ui.TEXT, true));
+        TextView sub = Ui.text(this,
+                "JarvisWrt login ke tailnet sendiri dan konek otomatis "
+                + "tanpa membuka aplikasi Tailscale. Tunnel hanya untuk "
+                + "JarvisWrt (tanpa izin VPN, aplikasi Tailscale asli "
+                + "tetap bisa jalan). Login pertama lewat browser atau "
+                + "auth key; sesudah itu otomatis.",
+                12.5f, Ui.MUTED, false);
+        sub.setPadding(0, Ui.dp(this, 3), 0, Ui.dp(this, 6));
+        card.addView(sub);
+        tsEmbeddedCheck = new CheckBox(this);
+        tsEmbeddedCheck.setText("Pakai Tailscale tertanam untuk mode Jauh");
+        tsEmbeddedCheck.setTextColor(Ui.TEXT);
+        tsEmbeddedCheck.setTextSize(15);
+        card.addView(tsEmbeddedCheck);
+        tsAuthKey = field(card, "Auth key Tailscale (opsional)",
+                "kosongkan = login browser sekali",
+                InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        Button tsButton = Ui.iconButton(this, Icons.PLUG,
+                "Login / Konek Tailscale tertanam", Ui.BLUE);
+        tsButton.setOnClickListener(v -> connectTsEmbedded(tsButton));
+        fullButton(card, tsButton, 10);
+        tsStatus = Ui.text(this, "", 13, Ui.MUTED, false);
+        tsStatus.setPadding(0, Ui.dp(this, 8), 0, 0);
+        card.addView(tsStatus);
+        return card;
+    }
+
+    private void connectTsEmbedded(Button button) {
+        prefs.setTsEmbedded(tsEmbeddedCheck.isChecked());
+        prefs.saveTsAuthKey(tsAuthKey.getText().toString());
+        Ui.startBusy(button, "Menghubungkan…");
+        tsStatus.setText("Menyalakan Tailscale tertanam…");
+        tsStatus.setTextColor(Ui.MUTED);
+        exec.execute(() -> {
+            TsEmbedded.Result r = TsEmbedded.ensure(this, prefs, 45000);
+            ui.post(() -> {
+                Ui.stopBusy(button, r.ok ? "Terhubung" : "Belum terhubung");
+                tsStatus.setText(r.message);
+                tsStatus.setTextColor(r.ok ? 0xFF86EFAC : 0xFFFCA5A5);
+                if (!r.ok && r.loginUrl != null && !r.loginUrl.isEmpty()) {
+                    try {
+                        startActivity(new android.content.Intent(
+                                android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse(r.loginUrl)));
+                    } catch (RuntimeException ignored) {}
+                }
+            });
+        });
     }
 
     // ---------------- suara lokal TTS v3.9 ----------------
@@ -523,6 +583,9 @@ public class SettingsActivity extends Activity {
         sshPassword.setText(pw == null ? "" : pw);
         webPort.setText(String.valueOf(prefs.webPort()));
         webHttps.setChecked(prefs.webHttps());
+        tsEmbeddedCheck.setChecked(prefs.tsEmbedded());
+        String tak = prefs.tsAuthKey();
+        tsAuthKey.setText(tak == null ? "" : tak);
         refreshPinStatus();
     }
 
@@ -589,6 +652,8 @@ public class SettingsActivity extends Activity {
         c.password = sshPassword.getText().toString();
         c.hostKeys = prefs.hostKeyStore();
         c.keySaver = key -> prefs.saveAgentKey(key);
+        if (!prefs.localMode() && tsEmbeddedCheck.isChecked())
+            c.socksPort = TsLogic.SOCKS_PORT;
         return c;
     }
 
@@ -607,7 +672,27 @@ public class SettingsActivity extends Activity {
         Ui.startBusy(test, "Sedang tes…");
         testResult.setText("Tes " + ConnectionMode.badge(
                 prefs.connectionMode(), host) + "…");
+        prefs.setTsEmbedded(tsEmbeddedCheck.isChecked());
+        prefs.saveTsAuthKey(tsAuthKey.getText().toString());
         exec.execute(() -> {
+            if (cfg.socksPort > 0) {
+                TsEmbedded.Result tr = TsEmbedded.ensure(this, prefs, 45000);
+                if (!tr.ok) {
+                    ui.post(() -> {
+                        Ui.stopBusy(test, "Gagal");
+                        testResult.setText(tr.message);
+                        testResult.setTextColor(0xFFFCA5A5);
+                        if (tr.loginUrl != null && !tr.loginUrl.isEmpty()) {
+                            try {
+                                startActivity(new android.content.Intent(
+                                        android.content.Intent.ACTION_VIEW,
+                                        android.net.Uri.parse(tr.loginUrl)));
+                            } catch (RuntimeException ignored) {}
+                        }
+                    });
+                    return;
+                }
+            }
             AgentClient.Outcome o = AgentClient.send(
                     cfg, key, Protocol.CMD_STATUS, null);
             ui.post(() -> {
@@ -674,6 +759,11 @@ public class SettingsActivity extends Activity {
                 agentKey.setText(KeySaveLogic.normalize(formKey));
                 keyStatus.setText("Key tersimpan ✓");
                 keyStatus.setTextColor(0xFF86EFAC);
+                // v4.1: simpan IP langsung konek otomatis.
+                prefs.setTsEmbedded(tsEmbeddedCheck.isChecked());
+                prefs.saveTsAuthKey(tsAuthKey.getText().toString());
+                if (tsEmbeddedCheck.isChecked() && !prefs.localMode())
+                    testConnection(saveKeyButton);
             });
         });
     }

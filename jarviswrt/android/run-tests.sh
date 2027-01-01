@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 export JAVA_HOME="${JAVA_HOME:-$HOME/workspace/jarvis-apk/toolchain/jdk}"
 T=/tmp/jwrt-test-run
 rm -rf "$T"; mkdir -p "$T/classes"
-PURE="MiniJson Protocol ConnectionMode AddressCheck CommandParse Format AgentClient SshExecTransport VtScreen KeyBytes PinHash PinFlow HostKeyCheck WebUiUrls Services CertDecision BackNav FaceLogic TerminalFont AutoLogin KeySaveLogic KeySyncLogic RouteStatusLogic TerminalLogic SetupCardLogic AccessMode NativeFiles VoiceCommands VoiceChoice"
+PURE="MiniJson Protocol ConnectionMode AddressCheck CommandParse Format AgentClient SshExecTransport VtScreen KeyBytes PinHash PinFlow HostKeyCheck WebUiUrls Services CertDecision BackNav FaceLogic TerminalFont AutoLogin KeySaveLogic KeySyncLogic RouteStatusLogic TerminalLogic SetupCardLogic AccessMode NativeFiles VoiceCommands VoiceChoice TsLogic"
 SRC=""
 for f in $PURE; do SRC="$SRC app/src/id/dzawrt/jarviswrt/$f.java"; done
 "$JAVA_HOME/bin/javac" -encoding UTF-8 -cp "app/lib-jars/jsch-2.28.9.jar" -d "$T/classes" $SRC tests/StubLogic.java tests/TestMain.java

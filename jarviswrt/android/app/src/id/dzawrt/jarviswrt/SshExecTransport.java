@@ -4,6 +4,7 @@ import com.jcraft.jsch.ChannelExec;
 import com.jcraft.jsch.HostKey;
 import com.jcraft.jsch.HostKeyRepository;
 import com.jcraft.jsch.JSch;
+import com.jcraft.jsch.ProxySOCKS5;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Session;
 import com.jcraft.jsch.UIKeyboardInteractive;
@@ -34,6 +35,8 @@ public final class SshExecTransport implements AgentClient.Transport {
         int port = cfg.port > 0 ? cfg.port : 22;
         String user = cfg.user == null || cfg.user.trim().isEmpty()
                 ? "root" : cfg.user.trim();
+        if (AgentClient.preConnect != null)
+            AgentClient.preConnect.ensure(cfg.socksPort);
         TofuRepository tofu = new TofuRepository(cfg.hostKeys, host, port);
         Session session = null;
         ChannelExec channel = null;
@@ -47,6 +50,8 @@ public final class SshExecTransport implements AgentClient.Transport {
             // metode yang pasti tidak punya bahan.
             session.setConfig("PreferredAuthentications",
                     "password,keyboard-interactive");
+            if (cfg.socksPort > 0)
+                session.setProxy(new ProxySOCKS5("127.0.0.1", cfg.socksPort));
             session.setHostKeyRepository(tofu);
             session.setUserInfo(new StoredUserInfo(cfg.password));
             session.connect(connectMs);

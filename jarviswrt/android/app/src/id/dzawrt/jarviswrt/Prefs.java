@@ -147,6 +147,9 @@ public final class Prefs {
         c.password = sshPassword();
         c.hostKeys = hostKeyStore();
         c.keySaver = key -> saveAgentKey(key);
+        // v4.1: mode Jauh + Tailscale tertanam = SSH lewat proxy
+        // SOCKS5 daemon tertanam, tanpa aplikasi Tailscale.
+        if (!localMode() && tsEmbedded()) c.socksPort = TsLogic.SOCKS_PORT;
         return c;
     }
     public AgentClient.HostKeyStore hostKeyStore() {
@@ -172,6 +175,19 @@ public final class Prefs {
     public String sshPassword() { return secret("ssh_password"); }
     public String effectiveSshHost() {
         return activeAddress();
+    }
+
+    // --- Tailscale tertanam v4.1 ---
+    public boolean tsEmbedded() { return sp.getBoolean("ts_embedded", false); }
+    public void setTsEmbedded(boolean v) {
+        sp.edit().putBoolean("ts_embedded", v).apply();
+    }
+    public String tsAuthKey() { return secret("ts_auth_key"); }
+    public void saveTsAuthKey(String key) {
+        SECRET_CACHE.remove("ts_auth_key");
+        SharedPreferences.Editor e = sp.edit();
+        putSecret(e, "ts_auth_key", key == null ? "" : key.trim());
+        e.apply();
     }
 
     // --- PIN ---

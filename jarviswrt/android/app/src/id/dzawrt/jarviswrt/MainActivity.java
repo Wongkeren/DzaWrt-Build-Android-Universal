@@ -90,6 +90,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = new Prefs(this);
+        TsEmbedded.init(this, prefs);
         buildUi();
         initTts();
         PinGate.require(this, prefs, "JarvisWrt terkunci", () -> {

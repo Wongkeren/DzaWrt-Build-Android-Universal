@@ -79,6 +79,7 @@ public class WebUiActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         prefs = new Prefs(this);
+        TsEmbedded.init(this, prefs);
         buildUi();
         PinGate.require(this, prefs, "Web UI terkunci", this::start);
     }
@@ -617,7 +618,20 @@ public class WebUiActivity extends Activity {
      *  Bila belum, panduan + tombol nyalakan (webui_on), bukan
      *  halaman Forbidden mentah. Status gagal (mis. saklar OFF):
      *  tetap coba muat LuCI utama langsung. */
-    private void checkThenLoad(String url) {
+    /** v4.1: mode Jauh tertanam, WebView tidak bisa proxy SOCKS,
+     *  jadi LuCI dimuat lewat forwarder 127.0.0.1 -> tunnel. */
+    private String embeddedUrl(String url) {
+        if (prefs.localMode() || !prefs.tsEmbedded() || url == null)
+            return url;
+        String h = prefs.address();
+        int fp = TsEmbedded.forward(this, prefs, h, prefs.webPort());
+        if (fp <= 0) return url;
+        return url.replaceFirst("^(https?://)[^/]+",
+                "$1127.0.0.1:" + fp);
+    }
+
+    private void checkThenLoad(String rawUrl) {
+        final String url = embeddedUrl(rawUrl);
         pendingUrl = url;
         if (prefs.termfileMode()) {
             showTermfilePage(null);

@@ -26,6 +26,7 @@ import id.dzawrt.jarviswrt.AccessMode;
 import id.dzawrt.jarviswrt.NativeFiles;
 import id.dzawrt.jarviswrt.VoiceCommands;
 import id.dzawrt.jarviswrt.VoiceChoice;
+import id.dzawrt.jarviswrt.TsLogic;
 import java.net.ConnectException;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
@@ -1834,6 +1835,25 @@ public class TestMain {
                             .contains("Suara 1")
                     && VoiceChoice.label(shown.get(0), 0)
                             .contains("perempuan"));
+
+            // Tailscale tertanam v4.1
+            TsLogic.Status run = TsLogic.parseStatus(
+                    "{\"BackendState\":\"Running\",\"Self\":{\"TailscaleIPs\":[\"100.105.192.13\"]}}");
+            check("ts tertanam status Running + IP sendiri",
+                    run.running() && "100.105.192.13".equals(run.selfIp));
+            TsLogic.Status need = TsLogic.parseStatus(
+                    "{\"BackendState\":\"NeedsLogin\",\"AuthURL\":\"https://login.tailscale.com/a/abc\"}");
+            check("ts tertanam NeedsLogin + AuthURL",
+                    need.needsLogin()
+                    && need.authUrl.contains("login.tailscale.com"));
+            eq("ts tertanam ekstrak URL login CLI",
+                    "https://login.tailscale.com/a/xyz",
+                    TsLogic.extractLoginUrl(
+                            "To authenticate, visit: https://login.tailscale.com/a/xyz\n"));
+            check("ts tertanam status rusak aman",
+                    !TsLogic.parseStatus("bukan json").running());
+            check("ts tertanam pesan jujur login sekali",
+                    TsLogic.friendly(need).contains("login sekali"));
 
         } finally {
         }
