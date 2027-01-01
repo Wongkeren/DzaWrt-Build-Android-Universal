@@ -1,8 +1,8 @@
 # DzaWrt Build Android Universal
 
-Build aplikasi Android profesional oleh **DzaWrt** — developer mandiri OpenWrt dan aplikasi pendamping router. Satu APK universal untuk semua arsitektur HP, dibangun dan diverifikasi langsung di GitHub Actions.
+Build aplikasi Android oleh **DzaWrt** — pengembang mandiri OpenWrt dan aplikasi pendamping router. Satu APK universal untuk semua arsitektur HP, dibangun dan diverifikasi langsung di GitHub Actions.
 
-## Keahlian
+## Fitur utama
 
 - Aplikasi Android pendamping perangkat OpenWrt
 - Build APK universal tanpa split ABI
